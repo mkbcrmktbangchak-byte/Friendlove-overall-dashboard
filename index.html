@@ -3,89 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inthanin — Week-over-Week Comparison (Wk1–Wk5) | Jun–Aug 2026</title>
+<title>Inthanin — Week-over-Week Comparison (Wk1–Wk6) | Jun–Aug 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --red:       #ED1C24;
-    --red-dark:  #c0141b;
-    --red-mid:   #f55a60;
-    --red-light: #fde8e9;
-    --red-pale:  #fff5f5;
-    --w1:        #3EB655;
-    --w2:        #FFF100;
-    --w2-dark:   #8a7100;
-    --w3:        #FF5555;
-    --w3-dark:   #cc2200;
-    --w1-light:  #d4f0d9;
-    --w2-light:  #fffde0;
-    --w3-light:  #ffe0e0;
-    --w4:        #6B46C1;
-    --w4-dark:   #4C2E9A;
-    --w4-light:  #ede0ff;
-    --w5:        #00B2A9;
-    --w5-dark:   #00776F;
-    --w5-light:  #d5f4f2;
-    --black:     #111111;
-    --gray-dark: #333333;
-    --gray-mid:  #666666;
-    --gray-soft: #999999;
-    --gray-line: #e5e5e5;
-    --gray-bg:   #f7f7f7;
-    --white:     #ffffff;
-    --shadow-sm: 0 1px 3px rgba(0,0,0,0.07);
-    --radius:    10px;
+    --red:#ED1C24; --red-dark:#c0141b; --red-light:#fde8e9; --red-pale:#fff5f5;
+    --w1:#3EB655; --w2:#FFF100; --w2-dark:#8a7100; --w3:#FF5555; --w3-dark:#cc2200;
+    --w1-light:#d4f0d9; --w2-light:#fffde0; --w3-light:#ffe0e0;
+    --w4:#6B46C1; --w4-dark:#4C2E9A; --w4-light:#ede0ff;
+    --w5:#00B2A9; --w5-dark:#00776F; --w5-light:#d5f4f2;
+    --w6:#EA7600; --w6-dark:#A85400; --w6-light:#ffe6cc;
+    --black:#111; --gray-dark:#333; --gray-mid:#666; --gray-soft:#999;
+    --gray-line:#e5e5e5; --gray-bg:#f7f7f7; --white:#fff;
+    --shadow-sm:0 1px 3px rgba(0,0,0,0.07); --radius:10px;
   }
   body { font-family:'Sarabun','TH Sarabun New',sans-serif; background:var(--gray-bg); color:var(--black); font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased; }
 
   .header { background:var(--black); color:var(--white); padding:32px 40px 28px; }
-  .header-inner { max-width:1320px; margin:0 auto; }
+  .header-inner { max-width:1400px; margin:0 auto; }
   .header-eyebrow { display:inline-block; background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3); border-radius:20px; padding:3px 14px; font-size:12px; font-weight:700; letter-spacing:0.06em; margin-bottom:10px; color:rgba(255,255,255,0.88); }
   .header h1 { font-size:28px; font-weight:800; margin-bottom:3px; }
   .header-sub { font-size:14px; color:rgba(255,255,255,0.65); margin-bottom:18px; }
-  .header-tags { display:flex; gap:20px; flex-wrap:wrap; }
-  .header-tags span { font-size:13px; color:rgba(255,255,255,0.8); display:flex; align-items:center; gap:6px; }
-  .tag-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
-  .td-w1 { background:var(--w1); } .td-w2 { background:var(--w2); } .td-w3 { background:var(--w3); }
-
-  .week-legend { display:flex; gap:14px; margin-top:12px; flex-wrap:wrap; }
+  .week-legend { display:flex; gap:10px; margin-top:12px; flex-wrap:wrap; }
   .wk-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700; }
   .wk-w1 { background:rgba(62,182,85,0.18); color:#2a8545; border:1px solid rgba(62,182,85,0.35); }
   .wk-w2 { background:rgba(255,241,0,0.25); color:#8a7100; border:1px solid rgba(255,241,0,0.6); }
   .wk-w3 { background:rgba(255,85,85,0.18); color:#cc2200; border:1px solid rgba(255,85,85,0.4); }
   .wk-w4 { background:rgba(107,70,193,0.15); color:#4C2E9A; border:1px solid rgba(107,70,193,0.35); }
   .wk-w5 { background:rgba(0,178,169,0.18); color:#00776F; border:1px solid rgba(0,178,169,0.45); }
+  .wk-w6 { background:rgba(234,118,0,0.18); color:#A85400; border:1px solid rgba(234,118,0,0.5); }
 
-  .main { max-width:1320px; margin:0 auto; padding:28px 40px 48px; }
+  .main { max-width:1400px; margin:0 auto; padding:28px 40px 48px; }
   @media (max-width:900px) { .main { padding:16px; } .header { padding:20px 16px; } }
   .section-label { font-size:11px; font-weight:800; letter-spacing:0.10em; text-transform:uppercase; color:var(--gray-soft); margin:32px 0 12px; }
   .section-label:first-child { margin-top:0; }
 
-  .alert { background:#FFF4E5; border:1px solid #F5B761; border-left:5px solid #EA7600; border-radius:8px; padding:14px 18px; margin-bottom:20px; }
+  .alert { background:#FFF4E5; border:1px solid #F5B761; border-left:5px solid #EA7600; border-radius:8px; padding:14px 18px; margin-bottom:14px; }
   .alert h4 { font-size:14px; font-weight:800; color:#8a4b00; margin-bottom:6px; }
-  .alert p { font-size:13px; color:#5c3600; line-height:1.6; margin-bottom:4px; }
-  .alert ul { margin:6px 0 0 18px; font-size:13px; color:#5c3600; }
-  .alert li { margin-bottom:3px; }
+  .alert p { font-size:13px; color:#5c3600; line-height:1.6; margin-bottom:5px; }
+  .alert-crit { background:#FDECEC; border-color:#E88; border-left-color:var(--red); }
+  .alert-crit h4 { color:var(--red-dark); }
+  .alert-crit p { color:#6d1418; }
 
   .kpi-compare-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
   @media (max-width:900px) { .kpi-compare-grid { grid-template-columns:1fr; } }
   .kpi-cmp { background:var(--white); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow-sm); border:1px solid var(--gray-line); position:relative; overflow:hidden; }
-  .kpi-cmp::after { content:''; position:absolute; top:0;left:0;right:0; height:3px; background:var(--w5); }
+  .kpi-cmp::after { content:''; position:absolute; top:0;left:0;right:0; height:3px; background:var(--w6); }
   .kpi-cmp-label { font-size:11px; font-weight:800; color:var(--gray-soft); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:10px; }
-  .kpi-3row { display:flex; justify-content:space-between; gap:4px; margin-bottom:8px; }
+  .kpi-3row { display:flex; justify-content:space-between; gap:3px; margin-bottom:8px; }
   .kpi-3item { flex:1; text-align:center; }
-  .kpi-val3 { display:block; font-size:17px; font-weight:800; color:var(--black); line-height:1.2; }
+  .kpi-val3 { display:block; font-size:16px; font-weight:800; color:var(--black); line-height:1.2; }
   .kpi-val3.w3 { color:var(--w3-dark); }
   .kpi-val3.w5 { color:var(--w5-dark); }
-  .kpi-wk { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:10px; margin-top:2px; }
+  .kpi-val3.w6 { color:var(--w6-dark); }
+  .kpi-wk { display:inline-block; font-size:10px; font-weight:700; padding:2px 6px; border-radius:10px; margin-top:2px; }
   .wk1-tag { background:var(--w1-light); color:#2a8545; }
   .wk2-tag { background:var(--w2-light); color:var(--w2-dark); }
   .wk3-tag { background:var(--w3-light); color:var(--w3-dark); }
   .wk4-tag { background:var(--w4-light); color:var(--w4-dark); }
   .wk5-tag { background:var(--w5-light); color:var(--w5-dark); }
+  .wk6-tag { background:var(--w6-light); color:var(--w6-dark); }
   .kpi-delta { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; padding:3px 8px; border-radius:20px; margin-top:4px; }
   .delta-up   { background:#e6f4ea; color:#1e6b36; }
   .delta-down { background:var(--w3-light); color:var(--w3-dark); }
@@ -99,8 +79,9 @@
   .grid-eq2 { display:grid; grid-template-columns:2fr 1fr; gap:14px; }
   @media (max-width:900px) { .grid-2,.grid-eq2 { grid-template-columns:1fr; } }
 
+  .tbl-scroll { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:14px; }
-  thead th { text-align:left; font-size:11px; font-weight:700; color:var(--gray-soft); letter-spacing:0.06em; text-transform:uppercase; padding:0 7px 8px; border-bottom:2px solid var(--gray-line); }
+  thead th { text-align:left; font-size:11px; font-weight:700; color:var(--gray-soft); letter-spacing:0.06em; text-transform:uppercase; padding:0 7px 8px; border-bottom:2px solid var(--gray-line); white-space:nowrap; }
   thead th:not(:first-child) { text-align:right; }
   tbody tr:hover { background:#f9f9f9; }
   tbody td { padding:8px 7px; border-bottom:1px solid #f2f2f2; }
@@ -113,14 +94,14 @@
   .d-down { color:var(--red); font-weight:700; }
   .d-flat { color:var(--gray-soft); }
 
-  .insight-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+  .insight-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
   .insight-box { background:var(--white); border-radius:var(--radius); padding:16px 18px; border:1px solid var(--gray-line); box-shadow:var(--shadow-sm); display:flex; gap:14px; align-items:flex-start; }
-  .insight-icon { width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; flex-shrink:0; text-align:center; }
+  .insight-icon { width:44px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; flex-shrink:0; text-align:center; }
   .ic-up   { background:#e6f4ea; color:#1e6b36; }
   .ic-down { background:var(--w3-light); color:var(--w3-dark); }
   .ic-flat { background:#ebebeb; color:var(--gray-dark); }
   .ic-warn { background:#fff3cd; color:#7a5400; }
-  .ic-w5   { background:var(--w5-light); color:var(--w5-dark); }
+  .ic-w6   { background:var(--w6-light); color:var(--w6-dark); }
   .insight-title { font-size:14px; font-weight:800; margin-bottom:4px; }
   .insight-desc  { font-size:13px; color:var(--gray-dark); line-height:1.55; }
 
@@ -128,13 +109,14 @@
   .b-ok   { background:#e6f4ea; color:#1e6b36; }
   .b-warn { background:#fff3cd; color:#7a5400; }
   .b-good { background:#e8f5e9; color:#1b5e20; }
+  .b-crit { background:var(--red-light); color:var(--red-dark); }
   .b-na   { background:#ececec; color:#666; }
 
   .data-flag { background:#fff8e1; border:1px solid #ffe082; border-radius:6px; padding:8px 12px; font-size:12px; color:#7a5400; margin-top:10px; }
 
   hr { border:none; border-top:1px solid var(--gray-line); margin:28px 0; }
   .footer { text-align:center; font-size:12px; color:var(--gray-soft); padding-top:20px; }
-  .footer strong { color:var(--w5-dark); }
+  .footer strong { color:var(--w6-dark); }
   canvas { display:block; }
 </style>
 </head>
@@ -142,41 +124,47 @@
 
 <div class="header">
   <div class="header-inner">
-    <div class="header-eyebrow">INTHANIN · PERSONALIZE PROMOTION · WEEK-OVER-WEEK COMPARISON</div>
-    <h1>Friend Love (เพื่อนรัก) — 2nd Cup Offer</h1>
-    <div class="header-sub">Week 1 – Week 5 · Campaign Performance Comparison · Wk1–Wk4 = 2nd Cup 20 THB · Wk5 = 2nd Cup 50% Off (new mechanic)</div>
-    <div class="header-tags">
-      <span><span class="tag-dot td-w1"></span>Week 1: 15–17 June 2026</span>
-      <span><span class="tag-dot td-w2"></span>Week 2: 22–24 June 2026</span>
-      <span><span class="tag-dot td-w3"></span>Week 3: 13–15 July 2026</span>
-      <span><span class="tag-dot" style="background:rgba(107,70,193,0.7)"></span>Week 4: 20–22 July 2026</span>
-      <span><span class="tag-dot" style="background:#00B2A9"></span>Week 5: 3–5 August 2026</span>
-    </div>
+    <div class="header-eyebrow">INTHANIN · PERSONALIZE PROMOTION · WEEK-OVER-WEEK COMPARISON · v8</div>
+    <h1>Personalize E-Coupon — Week 1 to Week 6</h1>
+    <div class="header-sub">Wk1–Wk4 = 2nd Cup ฿20 · Wk5 = 2nd Cup 50% Off · <strong style="color:#FFB566">Wk6 = ฿10 Off, single-SKU (Coconut Water) — a different offer class, not a like-for-like round</strong></div>
     <div class="week-legend">
-      <span class="wk-badge wk-w1">Wk1 · 15–17 Jun · 20฿</span>
-      <span class="wk-badge wk-w2">Wk2 · 22–24 Jun · 20฿</span>
-      <span class="wk-badge wk-w3">Wk3 · 13–15 Jul · 20฿</span>
-      <span class="wk-badge wk-w4">Wk4 · 20–22 Jul · 20฿</span>
-      <span class="wk-badge wk-w5">Wk5 · 3–5 Aug · 50% OFF</span>
+      <span class="wk-badge wk-w1">Wk1 · 15–17 Jun · 2nd cup ฿20</span>
+      <span class="wk-badge wk-w2">Wk2 · 22–24 Jun · 2nd cup ฿20</span>
+      <span class="wk-badge wk-w3">Wk3 · 13–15 Jul · 2nd cup ฿20</span>
+      <span class="wk-badge wk-w4">Wk4 · 20–22 Jul · 2nd cup ฿20</span>
+      <span class="wk-badge wk-w5">Wk5 · 3–5 Aug · 2nd cup −50%</span>
+      <span class="wk-badge wk-w6">Wk6 · 17–19 Aug · ฿10 off · single SKU</span>
     </div>
   </div>
 </div>
 
 <div class="main">
 
-  <!-- DATA ALERTS -->
+  <!-- CRITICAL ALERT -->
+  <div class="alert alert-crit">
+    <h4>⚠ CRITICAL — Week 6 Is Not the Same Campaign. Read Before Comparing Any Number Below.</h4>
+    <p><strong>1. The offer changed class, not just level.</strong> Wk1–Wk5 were <em>2nd-cup</em> offers valid across the drinks menu. Wk6 (17–19 Aug) is a <strong>flat ฿10 discount on a single SKU</strong>: <strong>96.2% of all 239 redemptions were coconut water</strong> (น้ำมะพร้าวสด / Rน้ำมะพร้าวเย็น, 230 uses). Only 9 uses were coffee, cocoa or tea. This is a product-push coupon, not the Personalize 2nd-cup mechanic. <strong>Week-over-week volume, ticket and category comparisons are directional context only — they are not performance comparisons.</strong></p>
+    <p><strong>2. Volume is 3.0% of the previous round.</strong> 239 redemptions vs 7,850 in Wk5 (−97.0%) across 160 shops vs 965 (−83.4%). Discount value averaged ฿10.05 per use vs ฿31.6. Before this is read as campaign collapse, the scope of the Wk6 broadcast (audience segment, SKU eligibility, shop eligibility) must be confirmed — a ฿10-off single-SKU offer to a full 293,743-member base performing at 239 uses is either a very narrow offer or a setup problem.</p>
+    <p><strong>3. Discount level is inconsistent within the round.</strong> 230 uses carried a ฿10 discount; <strong>9 uses carried ฿30</strong>. Two discount values under one promotion code needs confirmation from Marketing.</p>
+    <p><strong>4. POS promotion label is still wrong.</strong> All Wk6 records are labelled <code>“Matcha Cloud รับส่วนลด 10 บาท”</code> — the same mislabel flagged in Wk5 — yet no matcha product was redeemed. <strong>This item was raised on 19 Aug and is still open.</strong></p>
+  </div>
+
   <div class="alert">
-    <h4>⚠ Data &amp; Mechanic Alerts — Week 5 (3–5 Aug 2026)</h4>
-    <p><strong>1. Mechanic changed.</strong> Wk5 coupon is <strong>“เพื่อนรัก (แก้วที่ 2_50%)” — 2nd cup at 50% off</strong>, not the 20 THB fixed price used in Wk1–Wk4. Per Master CLAUDE.md this is the <strong>Phase 2 segmentation mechanic</strong> going live. Week-over-week volume comparisons below are <strong>not like-for-like</strong> and must be read as mechanic-vs-mechanic, not performance-vs-performance.</p>
-    <p><strong>2. Broadcast calendar changed.</strong> Wk5 ran <strong>3–5 Aug (Week 1 of the month)</strong>, not the standard Week 2 &amp; 3 window defined in Promo03-Personalize.md. No overlap with Promo-04 (month-end) — clear.</p>
-    <p><strong>3. Store Type field conflict.</strong> The POS <code>Shop Type</code> column and the Shop Name rule in CLAUDE.md disagree for <strong>726 records</strong> (361 tagged COCO / 365 tagged CODO whose shop names carry no “(COCO)”/“(CODO)” marker). This dashboard uses the <strong>Shop Type column</strong> (DODO → FZ) for continuity with Wk1–Wk4. Field definition needs confirmation.</p>
-    <p><strong>4. Promotion name mismatch in POS.</strong> The Pro QTY sheet labels these 7,847 uses as “Matcha Cloud รับส่วนลด 10 บาท” (discount ฿265,430) while the coupon export labels them “เพื่อนรัก (แก้วที่ 2_50%)” (7,850 uses, discount ฿265,520). Volumes reconcile within 0.1% — treated as the same promotion with a legacy POS label.</p>
-    <p><strong>5. LINE OA data for Wk5 received.</strong> Sent 290,442 · Opens 118,104 · Clicks 15,952. All funnel KPIs are complete for all five rounds.</p>
-    <p><strong>6. Wk5 counting basis = redemptions with matched sales (7,850).</strong> Of 7,853 vouchers marked “Used with Transaction”, 3 have no POS record at all — no sale date, shop, bill number or amount (Transaction Ids 412939, 184165, 30806). They are excluded from every Wk5 figure in this dashboard so that redemption counts, sales and store-format splits all reconcile to the same base. Excluded vouchers carry zero sales and zero discount, so no financial figure changes. Raised with IT for POS-to-coupon sync investigation.</p>
+    <h4>Data Quality Notes — Week 6 (17–19 Aug 2026)</h4>
+    <p><strong>Counting basis = 239 redemptions with matched POS sales.</strong> Raw export 250 rows → less 9 system footer rows → 241 vouchers “Used with Transaction” → less <strong>2 vouchers with no POS record at all</strong> (Transaction Ids 29195, 109200 — no sale date, shop, bill or amount) → <strong>239 counted</strong>. The excluded vouchers carry zero sales and zero discount, so no financial figure changes. Same defect pattern as Wk5 (3 vouchers) — <strong>recurring, and still unresolved with IT</strong>.</p>
+    <p><strong>Source reconciliation gap of 1 redemption.</strong> The coupon export shows 239 uses (107 / 78 / 54); the POS <em>Pro QTY</em> sheet shows 238 (107 / 77 / 54) with discount ฿2,560 vs ฿2,570. Variance 0.4% — immaterial, but it is the same class of POS-to-coupon sync defect as item 1.</p>
+    <p><strong>Store Type field conflict persists.</strong> The POS <code>Shop Type</code> column disagrees with the Shop Name rule in Promo03-Personalize.md on <strong>18 of 239 records (7.5%)</strong>. This dashboard uses the <code>Shop Type</code> column (DODO → FZ) for continuity with Wk1–Wk5. The definition is now four rounds old and still unconfirmed.</p>
+    <p><strong>Average-ticket basis.</strong> Wk1–Wk5 average ticket was computed as promo-line Net Sales ÷ redemptions, which was near-identical to the bill value because those rounds discounted a full second cup. In Wk6 the discounted item is a single ฿55–65 drink inside a larger bill, so the two bases diverge sharply: <strong>promo-line ฿46.7 vs actual bill ฿83.8</strong>. v8 uses the bill basis for every round.</p>
+    <p><strong>LINE OA Wk6 figures supplied by Tannie (27 Aug 2026):</strong> Sent 293,743 · Opens 114,125 · Clicks 7,261. Not yet cross-checked against a LINE OA backend export.</p>
+  </div>
+
+  <div class="alert" style="background:#EAF6EE;border-color:#9fd3ae;border-left-color:#1e6b36">
+    <h4 style="color:#1e6b36">v8 — All Coupon Figures Recomputed from Raw Excel (Promotion Sales Data, 6 files) · 16 Sep 2026</h4>
+    <p style="color:#1d4a2b">Counting rule: Voucher Status = “Used with Transaction” with a Sale Date (excluded: Wk3 8 · Wk5 3 · Wk6 2). <strong>Wk3 = 11,852.</strong> <strong>Sales basis changed to Coupon Bill Sales</strong> = Receipt Amount ÷ 1.07, counted once per receipt, for every round — v6/v7 mixed bill value (Wk1–Wk5, not de-duplicated) with promo-line value (Wk6 ฿11,168). Wk6 is now ฿19,954, so its efficiency and contribution figures are restated. Unique members deduped by Member Id: 20,246. LINE OA and network figures unchanged (not in the Excel files). Matches Combine Dashboard v8.</p>
   </div>
 
   <!-- KPI COMPARISON -->
-  <div class="section-label">Key Performance Indicators — Week-over-Week</div>
+  <div class="section-label">Key Performance Indicators — Week-over-Week (Wk6 = different offer class)</div>
   <div class="kpi-compare-grid">
 
     <div class="kpi-cmp">
@@ -184,11 +172,12 @@
       <div class="kpi-3row">
         <div class="kpi-3item"><span class="kpi-val3">4,553</span><span class="kpi-wk wk1-tag">Wk1</span></div>
         <div class="kpi-3item"><span class="kpi-val3">5,284</span><span class="kpi-wk wk2-tag">Wk2</span></div>
-        <div class="kpi-3item"><span class="kpi-val3 w3">11,865</span><span class="kpi-wk wk3-tag">Wk3</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w3">11,852</span><span class="kpi-wk wk3-tag">Wk3</span></div>
         <div class="kpi-3item"><span class="kpi-val3" style="color:var(--w4-dark)">10,348</span><span class="kpi-wk wk4-tag">Wk4</span></div>
         <div class="kpi-3item"><span class="kpi-val3 w5">7,850</span><span class="kpi-wk wk5-tag">Wk5</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w6">239</span><span class="kpi-wk wk6-tag">Wk6</span></div>
       </div>
-      <div class="kpi-delta delta-down">▼ −2,498 Wk5 vs Wk4 (−24.1%) · new mechanic</div>
+      <div class="kpi-delta delta-down">▼ −7,611 vs Wk5 (−97.0%) · different offer class</div>
     </div>
 
     <div class="kpi-cmp">
@@ -196,23 +185,25 @@
       <div class="kpi-3row">
         <div class="kpi-3item"><span class="kpi-val3">4,307</span><span class="kpi-wk wk1-tag">Wk1</span></div>
         <div class="kpi-3item"><span class="kpi-val3">4,950</span><span class="kpi-wk wk2-tag">Wk2</span></div>
-        <div class="kpi-3item"><span class="kpi-val3 w3">8,221</span><span class="kpi-wk wk3-tag">Wk3</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w3">8,210</span><span class="kpi-wk wk3-tag">Wk3</span></div>
         <div class="kpi-3item"><span class="kpi-val3" style="color:var(--w4-dark)">9,694</span><span class="kpi-wk wk4-tag">Wk4</span></div>
         <div class="kpi-3item"><span class="kpi-val3 w5">7,848</span><span class="kpi-wk wk5-tag">Wk5</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w6">239</span><span class="kpi-wk wk6-tag">Wk6</span></div>
       </div>
-      <div class="kpi-delta delta-down">▼ −1,846 (−19.0%) · 1 coupon per member</div>
+      <div class="kpi-delta delta-flat">Multi-use 0.0% · strictly 1 coupon per member (2nd round running)</div>
     </div>
 
     <div class="kpi-cmp">
-      <div class="kpi-cmp-label">Net Promo Sales ex.vat (฿)</div>
+      <div class="kpi-cmp-label">Coupon Bill Sales ex.vat (฿)</div>
       <div class="kpi-3row">
-        <div class="kpi-3item"><span class="kpi-val3">365,864</span><span class="kpi-wk wk1-tag">Wk1</span></div>
+        <div class="kpi-3item"><span class="kpi-val3">364,812</span><span class="kpi-wk wk1-tag">Wk1</span></div>
         <div class="kpi-3item"><span class="kpi-val3">422,008</span><span class="kpi-wk wk2-tag">Wk2</span></div>
-        <div class="kpi-3item"><span class="kpi-val3 w3">950,466</span><span class="kpi-wk wk3-tag">Wk3</span></div>
-        <div class="kpi-3item"><span class="kpi-val3" style="color:var(--w4-dark)">831,328</span><span class="kpi-wk wk4-tag">Wk4</span></div>
-        <div class="kpi-3item"><span class="kpi-val3 w5">686,953</span><span class="kpi-wk wk5-tag">Wk5</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w3">949,938</span><span class="kpi-wk wk3-tag">Wk3</span></div>
+        <div class="kpi-3item"><span class="kpi-val3" style="color:var(--w4-dark)">830,776</span><span class="kpi-wk wk4-tag">Wk4</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w5">686,032</span><span class="kpi-wk wk5-tag">Wk5</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w6">19,954</span><span class="kpi-wk wk6-tag">Wk6</span></div>
       </div>
-      <div class="kpi-delta delta-down">▼ −฿144,375 (−17.4%) · softer than volume drop</div>
+      <div class="kpi-delta delta-down">▼ −฿666,078 (−97.1%) vs Wk5</div>
     </div>
 
     <div class="kpi-cmp">
@@ -223,20 +214,22 @@
         <div class="kpi-3item"><span class="kpi-val3 w3">450,154</span><span class="kpi-wk wk3-tag">Wk3</span></div>
         <div class="kpi-3item"><span class="kpi-val3" style="color:var(--w4-dark)">393,107</span><span class="kpi-wk wk4-tag">Wk4</span></div>
         <div class="kpi-3item"><span class="kpi-val3 w5">248,150</span><span class="kpi-wk wk5-tag">Wk5</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w6">2,402</span><span class="kpi-wk wk6-tag">Wk6</span></div>
       </div>
-      <div class="kpi-delta delta-up">▼ −฿144,957 (−36.9%) · cost efficiency ▲</div>
+      <div class="kpi-delta delta-flat">฿10.05 per use vs ฿31.6 in Wk5</div>
     </div>
 
     <div class="kpi-cmp">
-      <div class="kpi-cmp-label">Avg. Ticket Size ex.vat (฿)</div>
+      <div class="kpi-cmp-label">Sales per ฿1 Discount (bill)</div>
       <div class="kpi-3row">
-        <div class="kpi-3item"><span class="kpi-val3">80.4</span><span class="kpi-wk wk1-tag">Wk1</span></div>
-        <div class="kpi-3item"><span class="kpi-val3">79.9</span><span class="kpi-wk wk2-tag">Wk2</span></div>
-        <div class="kpi-3item"><span class="kpi-val3 w3">80.1</span><span class="kpi-wk wk3-tag">Wk3</span></div>
-        <div class="kpi-3item"><span class="kpi-val3" style="color:var(--w4-dark)">80.3</span><span class="kpi-wk wk4-tag">Wk4</span></div>
-        <div class="kpi-3item"><span class="kpi-val3 w5">87.5</span><span class="kpi-wk wk5-tag">Wk5</span></div>
+        <div class="kpi-3item"><span class="kpi-val3">2.11</span><span class="kpi-wk wk1-tag">Wk1</span></div>
+        <div class="kpi-3item"><span class="kpi-val3">2.10</span><span class="kpi-wk wk2-tag">Wk2</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w3">2.11</span><span class="kpi-wk wk3-tag">Wk3</span></div>
+        <div class="kpi-3item"><span class="kpi-val3" style="color:var(--w4-dark)">2.11</span><span class="kpi-wk wk4-tag">Wk4</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w5">2.76</span><span class="kpi-wk wk5-tag">Wk5</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w6">8.31</span><span class="kpi-wk wk6-tag">Wk6</span></div>
       </div>
-      <div class="kpi-delta delta-up">▲ +฿7.2 (+9.0%) · first break from the ฿80 plateau</div>
+      <div class="kpi-delta delta-up">▲ Highest ratio of the campaign — on 3.0% of the volume</div>
     </div>
 
     <div class="kpi-cmp">
@@ -244,38 +237,38 @@
       <div class="kpi-3row">
         <div class="kpi-3item"><span class="kpi-val3">65.0%</span><span class="kpi-wk wk1-tag">Wk1</span></div>
         <div class="kpi-3item"><span class="kpi-val3">70.8%</span><span class="kpi-wk wk2-tag">Wk2</span></div>
-        <div class="kpi-3item"><span class="kpi-val3 w3">82.8%</span><span class="kpi-wk wk3-tag">Wk3</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w3">82.7%</span><span class="kpi-wk wk3-tag">Wk3</span></div>
         <div class="kpi-3item"><span class="kpi-val3" style="color:var(--w4-dark)">85.2%</span><span class="kpi-wk wk4-tag">Wk4</span></div>
         <div class="kpi-3item"><span class="kpi-val3 w5">82.5%</span><span class="kpi-wk wk5-tag">Wk5</span></div>
+        <div class="kpi-3item"><span class="kpi-val3 w6">13.7%</span><span class="kpi-wk wk6-tag">Wk6</span></div>
       </div>
-      <div class="kpi-delta delta-down">▼ −2.7pp Wk5 vs Wk4 (997→965 shops)</div>
+      <div class="kpi-delta delta-down">▼ 160 of 1,170 shops · 1,138 shops traded that week</div>
     </div>
 
   </div>
 
-  <!-- DISCOUNT EFFICIENCY -->
-  <div class="section-label">Discount Efficiency — The Wk5 Headline</div>
+  <!-- WK6 PROFILE -->
+  <div class="section-label">Week 6 Profile — What Actually Redeemed</div>
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">Sales Generated per ฿1 of Discount</div>
-      <div class="card-sub">Net Promo Sales ex.vat ÷ Total Discount ex.vat — higher is better</div>
-      <div style="position:relative;height:250px"><canvas id="efficiencyChart"></canvas></div>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">Wk5's 50%-off mechanic returns <strong>฿2.77 of sales per ฿1 discounted</strong> vs ฿2.11 under the 20 THB mechanic — a <strong>+31% improvement in discount productivity</strong>, the single most important finding this round.</p>
+      <div class="card-title">Redemptions by Product — Week 6 Only</div>
+      <div class="card-sub">239 redemptions · single-SKU offer confirmed by the data</div>
+      <div style="position:relative;height:250px"><canvas id="wk6ProductChart"></canvas></div>
+      <p class="data-flag"><strong>96.2% of the round is one product family.</strong> Coconut water in two SKUs (R_น้ำมะพร้าวสด เย็น 16 oz. 146 uses; Rน้ำมะพร้าวเย็น 84 uses) accounts for 230 of 239 redemptions and ฿10,820 of ฿11,168 promo-line sales ex.vat (96.9%). The remaining 9 uses were cocoa (4), americano (4) and green tea latte (1).</p>
     </div>
     <div class="card">
-      <div class="card-title">Cost &amp; Value per Redemption (ex.vat)</div>
-      <div class="card-sub">Discount cost, net sales and discount rate by week</div>
-      <table>
-        <thead><tr><th>Metric</th><th>Wk1</th><th>Wk2</th><th>Wk3</th><th>Wk4</th><th style="color:var(--w5-dark)">Wk5</th></tr></thead>
+      <div class="card-title">Daily Performance — Week 6</div>
+      <div class="card-sub">17–19 Aug 2026 · all sales ex.vat</div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>Day</th><th>Redemptions</th><th>Shops</th><th>Promo Sales ฿</th><th>Discount ฿</th><th>Bill Value ฿</th><th>Avg Bill ฿</th></tr></thead>
         <tbody>
-          <tr><td>Discount / Use</td><td>฿38.0</td><td>฿38.0</td><td>฿37.9</td><td>฿38.0</td><td style="color:var(--w5-dark);font-weight:800">฿31.6</td></tr>
-          <tr><td>Net Sales / Use</td><td>฿80.4</td><td>฿79.9</td><td>฿80.1</td><td>฿80.3</td><td style="color:var(--w5-dark);font-weight:800">฿87.5</td></tr>
-          <tr><td>Discount Rate (Disc ÷ Sales)</td><td>49.7%</td><td>49.8%</td><td>47.4%</td><td>47.3%</td><td style="color:var(--w5-dark);font-weight:800">36.1%</td></tr>
-          <tr><td>Discount ÷ Normal Price</td><td colspan="4" style="text-align:right;color:var(--gray-mid)">~48.5% (Wk1–Wk4 avg)</td><td style="color:var(--w5-dark);font-weight:800">41.3%</td></tr>
-          <tr><td>Sales per ฿1 Discount</td><td>฿2.11</td><td>฿2.10</td><td>฿2.11</td><td>฿2.11</td><td style="color:var(--w5-dark);font-weight:800">฿2.77</td></tr>
+          <tr><td><strong>17 Aug</strong> <span style="font-size:11px;color:var(--gray-soft)">Mon</span></td><td style="font-weight:800;color:var(--w6-dark)">107</td><td>82</td><td>4,984</td><td>1,131</td><td>8,513</td><td>79.6</td></tr>
+          <tr><td><strong>18 Aug</strong> <span style="font-size:11px;color:var(--gray-soft)">Tue</span></td><td>78</td><td>67</td><td>3,617</td><td>766</td><td>6,796</td><td>88.3</td></tr>
+          <tr><td><strong>19 Aug</strong> <span style="font-size:11px;color:var(--gray-soft)">Wed</span></td><td>54</td><td>46</td><td>2,567</td><td>505</td><td>4,645</td><td>86.0</td></tr>
         </tbody>
-      </table>
-      <p class="data-flag">Wk5 gives away ฿6.4 less per redemption while collecting ฿7.2 more per bill. Net effect: ฿13.6 better contribution per redemption vs Wk4.</p>
+        <tfoot><tr><td>Total</td><td>239</td><td>160</td><td>11,168</td><td>2,402</td><td>19,954</td><td>83.8</td></tr></tfoot>
+      </table></div>
+      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">Day-1 share = <strong>44.8%</strong>, the lowest of any round (Wk5 54.5%, Wk4 53.1%). The decay curve is flatter, consistent with a low-urgency ฿10 offer rather than a headline deal. Average bill <em>rises</em> across the three days (฿79.6 → ฿88.3 → ฿86.0), the same late-cohort pattern seen in Wk5.</p>
     </div>
   </div>
 
@@ -283,493 +276,286 @@
   <div class="section-label">Daily Redemptions — Week-over-Week</div>
   <div class="grid-eq2">
     <div class="card">
-      <div class="card-title">Daily Redemptions Comparison</div>
-      <div class="card-sub">Green=Wk1 · Yellow=Wk2 · Red=Wk3 · Purple=Wk4 · Teal=Wk5 (3–5 Aug)</div>
+      <div class="card-title">Daily Redemptions Comparison (log scale)</div>
+      <div class="card-sub">Wk6 plotted on a logarithmic axis — on a linear axis it is not visible against Wk1–Wk5</div>
       <div style="position:relative;height:280px"><canvas id="dailyCompareChart"></canvas></div>
     </div>
     <div class="card">
       <div class="card-title">Daily Breakdown Table</div>
-      <div class="card-sub">Redemptions by day — all 5 weeks</div>
-      <table>
-        <thead><tr><th>Day</th><th>Wk1</th><th>Wk2</th><th>Wk3</th><th>Wk4</th><th style="color:var(--w5-dark)">Wk5</th></tr></thead>
+      <div class="card-sub">Redemptions by day — all 6 weeks</div>
+      <div class="tbl-scroll"><table style="font-size:13px">
+        <thead><tr><th>Day</th><th>Wk1</th><th>Wk2</th><th>Wk3</th><th>Wk4</th><th style="color:var(--w5-dark)">Wk5</th><th style="color:var(--w6-dark)">Wk6</th></tr></thead>
         <tbody>
-          <tr>
-            <td><strong>Day 1</strong><br><span style="font-size:11px;color:var(--gray-soft)">15/22 Jun · 13/20 Jul · 3 Aug</span></td>
-            <td>1,384</td>
-            <td style="color:var(--w2-dark);font-weight:600">2,090</td>
-            <td style="color:var(--w3-dark);font-weight:700">4,533</td>
-            <td style="color:var(--w4-dark);font-weight:700">5,495</td>
-            <td style="color:var(--w5-dark);font-weight:800">4,275</td>
-          </tr>
-          <tr>
-            <td><strong>Day 2</strong><br><span style="font-size:11px;color:var(--gray-soft)">16/23 Jun · 14/21 Jul · 4 Aug</span></td>
-            <td><strong>1,874</strong></td>
-            <td>1,908</td>
-            <td style="color:var(--w3-dark);font-weight:600">3,616</td>
-            <td style="color:var(--w4-dark)">3,013</td>
-            <td style="color:var(--w5-dark);font-weight:700">2,215</td>
-          </tr>
-          <tr>
-            <td><strong>Day 3</strong><br><span style="font-size:11px;color:var(--gray-soft)">17/24 Jun · 15/22 Jul · 5 Aug</span></td>
-            <td>1,295</td>
-            <td>1,286</td>
-            <td style="color:var(--w3-dark);font-weight:600">3,703</td>
-            <td style="color:var(--w4-dark)">1,840</td>
-            <td style="color:var(--w5-dark);font-weight:700">1,360</td>
-          </tr>
+          <tr><td><strong>Day 1</strong></td><td>1,384</td><td style="color:var(--w2-dark)">2,090</td><td style="color:var(--w3-dark);font-weight:700">4,533</td><td style="color:var(--w4-dark);font-weight:700">5,495</td><td style="color:var(--w5-dark);font-weight:800">4,275</td><td style="color:var(--w6-dark);font-weight:800">107</td></tr>
+          <tr><td><strong>Day 2</strong></td><td><strong>1,874</strong></td><td>1,908</td><td style="color:var(--w3-dark)">3,616</td><td style="color:var(--w4-dark)">3,013</td><td style="color:var(--w5-dark);font-weight:700">2,215</td><td style="color:var(--w6-dark);font-weight:700">78</td></tr>
+          <tr><td><strong>Day 3</strong></td><td>1,295</td><td>1,286</td><td style="color:var(--w3-dark)">3,703</td><td style="color:var(--w4-dark)">1,840</td><td style="color:var(--w5-dark);font-weight:700">1,360</td><td style="color:var(--w6-dark);font-weight:700">54</td></tr>
         </tbody>
-        <tfoot>
-          <tr>
-            <td>Total</td>
-            <td>4,553</td>
-            <td style="color:var(--w2-dark)">5,284</td>
-            <td style="color:var(--w3-dark)">11,865 *</td>
-            <td style="color:var(--w4-dark)">10,348</td>
-            <td style="color:var(--w5-dark)">7,850</td>
-          </tr>
-        </tfoot>
-      </table>
-      <p class="data-flag"><strong>Wk5 counting basis — redemptions with matched sales only.</strong> Raw export 7,862 rows → less 9 system footer rows (Grand Total, export metadata) → 7,853 vouchers marked “Used with Transaction” → less <strong>3 vouchers with no POS record</strong> (no sale date, shop, bill or amount) → <strong>7,850 redemptions counted throughout this dashboard</strong>. The 3 excluded vouchers carry no sales or discount value, so all financial figures are unaffected. Referred Transaction Ids: 412939, 184165, 30806 — raised with IT. <br>* Wk3: 13 transactions with null date remain included in the Wk3 total per the original report.</p>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:8px">
-        Wk5 Day 1 share = <strong>54.5%</strong> of the week (Wk4: 53.1%). The Day-1 rush is now a structural feature of the campaign, independent of mechanic.
-      </p>
+        <tfoot><tr><td>Total</td><td>4,553</td><td style="color:var(--w2-dark)">5,284</td><td style="color:var(--w3-dark)">11,852</td><td style="color:var(--w4-dark)">10,348</td><td style="color:var(--w5-dark)">7,850</td><td style="color:var(--w6-dark)">239</td></tr></tfoot>
+      </table></div>
+      <p style="font-size:12px;color:var(--gray-soft);margin-top:8px">Day-1 share by round: 30.4% → 39.6% → 38.2% → 53.1% → 54.5% → <strong>44.8%</strong>.<br>Wk3 = 11,852 from the raw file (8 vouchers with no Sale Date excluded, same rule as Wk5/Wk6).</p>
     </div>
   </div>
 
-  <!-- NET SALES + DISCOUNT TABLE -->
-  <div class="section-label">Daily Net Sales &amp; Discount — Week-over-Week</div>
-  <div class="card">
-    <div class="card-title">Daily Sales Performance Comparison (ex.vat, THB)</div>
-    <div class="card-sub">Net Promotion Sales and Discount by day — all 5 weeks</div>
-    <table style="font-size:13px">
-      <thead>
-        <tr>
-          <th>Day</th>
-          <th>Wk1 Red.</th><th>Wk1 Sales</th><th>Wk1 Disc.</th>
-          <th style="border-left:2px solid var(--gray-line)">Wk2 Red.</th><th>Wk2 Sales</th><th>Wk2 Disc.</th>
-          <th style="border-left:2px solid var(--gray-line);color:var(--w3-dark)">Wk3 Red.</th><th style="color:var(--w3-dark)">Wk3 Sales</th><th style="color:var(--w3-dark)">Wk3 Disc.</th>
-          <th style="border-left:2px solid var(--gray-line);color:var(--w4-dark)">Wk4 Red.</th><th style="color:var(--w4-dark)">Wk4 Sales</th><th style="color:var(--w4-dark)">Wk4 Disc.</th>
-          <th style="border-left:2px solid var(--gray-line);color:var(--w5-dark)">Wk5 Red.</th><th style="color:var(--w5-dark)">Wk5 Sales</th><th style="color:var(--w5-dark)">Wk5 Disc.</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Day 1</strong></td>
-          <td>1,384</td><td>113,006</td><td>52,589</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w2-dark)">2,090</td><td style="color:var(--w2-dark)">167,872</td><td style="color:var(--w2-dark)">79,421</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w3-dark);font-weight:700">4,533</td><td style="color:var(--w3-dark);font-weight:700">365,032</td><td style="color:var(--w3-dark);font-weight:700">172,042</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w4-dark);font-weight:700">5,495</td><td style="color:var(--w4-dark);font-weight:700">442,159</td><td style="color:var(--w4-dark);font-weight:700">208,687</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w5-dark);font-weight:800">4,275</td><td style="color:var(--w5-dark);font-weight:800">363,596</td><td style="color:var(--w5-dark);font-weight:800">145,089</td>
-        </tr>
-        <tr>
-          <td><strong>Day 2</strong></td>
-          <td style="font-weight:700">1,874</td><td style="font-weight:700">149,698</td><td style="font-weight:700">71,210</td>
-          <td style="border-left:2px solid var(--gray-line)">1,908</td><td>152,550</td><td>72,584</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w3-dark)">3,616</td><td style="color:var(--w3-dark)">289,196</td><td style="color:var(--w3-dark)">137,435</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w4-dark)">3,013</td><td style="color:var(--w4-dark)">241,210</td><td style="color:var(--w4-dark)">114,435</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w5-dark);font-weight:700">2,215</td><td style="color:var(--w5-dark);font-weight:700">199,398</td><td style="color:var(--w5-dark);font-weight:700">64,117</td>
-        </tr>
-        <tr>
-          <td><strong>Day 3</strong></td>
-          <td style="color:var(--gray-mid)">1,295</td><td style="color:var(--gray-mid)">103,160</td><td style="color:var(--gray-mid)">49,215</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--gray-mid)">1,286</td><td style="color:var(--gray-mid)">101,587</td><td style="color:var(--gray-mid)">48,888</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w3-dark)">3,703</td><td style="color:var(--w3-dark)">296,238</td><td style="color:var(--w3-dark)">140,678</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w4-dark)">1,840</td><td style="color:var(--w4-dark)">147,959</td><td style="color:var(--w4-dark)">69,986</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w5-dark);font-weight:700">1,360</td><td style="color:var(--w5-dark);font-weight:700">123,959</td><td style="color:var(--w5-dark);font-weight:700">38,944</td>
-        </tr>
-      </tbody>
-      <tfoot>
-        <tr>
-          <td>Total</td>
-          <td>4,553</td><td>365,864</td><td>173,014</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w2-dark)">5,284</td><td style="color:var(--w2-dark)">422,009</td><td style="color:var(--w2-dark)">200,893</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w3-dark)">11,865</td><td style="color:var(--w3-dark)">950,466</td><td style="color:var(--w3-dark)">450,154</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w4-dark)">10,348</td><td style="color:var(--w4-dark)">831,328</td><td style="color:var(--w4-dark)">393,107</td>
-          <td style="border-left:2px solid var(--gray-line);color:var(--w5-dark)">7,850</td><td style="color:var(--w5-dark)">686,953</td><td style="color:var(--w5-dark)">248,150</td>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-
-  <!-- HOURLY COMPARISON -->
-  <div class="section-label">Hourly Distribution — Week-over-Week</div>
-  <div class="card">
-    <div class="card-title">Redemptions by Hour — All 5 Weeks</div>
-    <div class="card-sub">Peak hour path: 09:00 → 08:00 → 07:00 → 07:00 → 07:00 (Wk5, 1,522 uses)</div>
-    <div style="position:relative;height:280px"><canvas id="hourlyCompareChart"></canvas></div>
-    <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">Wk5 morning block 06:00–09:00 = <strong>5,105 uses (65.0% of the week)</strong> — the highest morning concentration of all five rounds. Barista readiness from 06:00 remains the top operational lever.</p>
-  </div>
-
-  <!-- CATEGORY COMPARISON -->
-  <div class="section-label">Sales by Category — Week-over-Week</div>
+  <!-- EFFICIENCY -->
+  <div class="section-label">Discount Efficiency &amp; Unit Economics</div>
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">Category Net Sales ex.vat Comparison (฿)</div>
-      <div class="card-sub">Coffee / Tea / Cocoa / Other — all 5 weeks</div>
-      <div style="position:relative;height:280px"><canvas id="categoryCompareChart"></canvas></div>
+      <div class="card-title">Sales Generated per ฿1 of Discount</div>
+      <div class="card-sub">Coupon Bill Sales ex.vat ÷ Total Discount ex.vat — higher is better</div>
+      <div style="position:relative;height:250px"><canvas id="efficiencyChart"></canvas></div>
+      <p class="data-flag"><strong>Read this number with care.</strong> Wk6's ฿8.31 is the highest ratio of the campaign, but it is a mechanical result of a ฿10 discount inside an ฿84 bill, not evidence of a better offer. An offer almost nobody takes is efficient per baht and irrelevant in absolute terms: total contribution was <strong>฿17,552 ex.vat</strong> against ฿437,882 in Wk5.</p>
     </div>
     <div class="card">
-      <div class="card-title">Category Summary Table</div>
-      <div class="card-sub">Net Sales ex.vat (THB) and share %</div>
-      <table style="font-size:13px">
-        <thead><tr><th>Category</th><th>Wk1</th><th>%</th><th>Wk2</th><th>%</th><th>Wk3</th><th>%</th><th>Wk4</th><th>%</th><th style="color:var(--w5-dark)">Wk5</th><th style="color:var(--w5-dark)">%</th></tr></thead>
+      <div class="card-title">Cost &amp; Value per Redemption (ex.vat)</div>
+      <div class="card-sub">Discount cost, net sales and discount rate by week</div>
+      <div class="tbl-scroll"><table style="font-size:13px">
+        <thead><tr><th>Metric</th><th>Wk1</th><th>Wk2</th><th>Wk3</th><th>Wk4</th><th style="color:var(--w5-dark)">Wk5</th><th style="color:var(--w6-dark)">Wk6</th></tr></thead>
         <tbody>
-          <tr><td><strong>Coffee</strong></td>
-            <td>206,385</td><td>57.1%</td>
-            <td style="color:var(--w2-dark)">245,918</td><td>58.8%</td>
-            <td style="color:var(--w3-dark)">567,163</td><td>60.2%</td>
-            <td style="color:var(--w4-dark)">498,517</td><td>60.6%</td>
-            <td style="color:var(--w5-dark);font-weight:800">432,203</td><td style="color:var(--w5-dark);font-weight:800">62.9%</td>
-          </tr>
-          <tr><td><strong>Tea</strong></td>
-            <td>92,643</td><td>25.6%</td>
-            <td style="color:var(--w2-dark)">101,418</td><td>24.2%</td>
-            <td style="color:var(--w3-dark)">224,388</td><td>23.8%</td>
-            <td style="color:var(--w4-dark)">197,086</td><td>23.9%</td>
-            <td style="color:var(--w5-dark);font-weight:800">148,527</td><td style="color:var(--w5-dark);font-weight:800">21.6%</td>
-          </tr>
-          <tr><td><strong>Cocoa</strong></td>
-            <td>42,322</td><td>11.7%</td>
-            <td style="color:var(--w2-dark)">48,488</td><td>11.6%</td>
-            <td style="color:var(--w3-dark)">101,182</td><td>10.7%</td>
-            <td style="color:var(--w4-dark)">84,612</td><td>10.3%</td>
-            <td style="color:var(--w5-dark);font-weight:800">106,223</td><td style="color:var(--w5-dark);font-weight:800">15.5%</td>
-          </tr>
-          <tr><td><strong>Other</strong></td>
-            <td>20,182</td><td>5.6%</td>
-            <td style="color:var(--w2-dark)">22,437</td><td>5.4%</td>
-            <td style="color:var(--w3-dark)">25,869</td><td>2.7%</td>
-            <td style="color:var(--w4-dark)">43,211</td><td>5.2%</td>
-            <td style="color:var(--w5-dark)">0</td><td style="color:var(--w5-dark)">0.0%</td>
-          </tr>
+          <tr><td>Discount / Use</td><td>฿38.0</td><td>฿38.0</td><td>฿38.0</td><td>฿38.0</td><td style="color:var(--w5-dark);font-weight:800">฿31.6</td><td style="color:var(--w6-dark);font-weight:800">฿10.05</td></tr>
+          <tr><td>Coupon Bill Sales / Bill</td><td>฿80.3</td><td>฿79.9</td><td>฿80.2</td><td>฿80.3</td><td style="color:var(--w5-dark);font-weight:800">฿87.4</td><td style="color:var(--w6-dark);font-weight:800">฿83.8</td></tr>
+          
+          <tr><td>Discount Rate (Disc ÷ bill sales)</td><td>47.4%</td><td>47.6%</td><td>47.4%</td><td>47.3%</td><td style="color:var(--w5-dark);font-weight:800">36.2%</td><td style="color:var(--w6-dark);font-weight:800">12.0%</td></tr>
+          <tr><td>Discount ÷ Normal Price</td><td>49.6%</td><td>49.3%</td><td>48.8%</td><td>49.4%</td><td style="color:var(--w5-dark);font-weight:800">41.3%</td><td style="color:var(--w6-dark);font-weight:800">17.4%</td></tr>
+          <tr><td>Sales per ฿1 Discount</td><td>฿2.11</td><td>฿2.10</td><td>฿2.11</td><td>฿2.11</td><td style="color:var(--w5-dark);font-weight:800">฿2.76</td><td style="color:var(--w6-dark);font-weight:800">฿8.31</td></tr>
+          <tr style="background:#fffaf3"><td><strong>Total Contribution ฿ (Sales − Discount)</strong></td><td>191,798</td><td>221,115</td><td>499,784</td><td>437,669</td><td style="color:var(--w5-dark);font-weight:800">437,882</td><td style="color:var(--w6-dark);font-weight:800">17,552</td></tr>
         </tbody>
-        <tfoot>
-          <tr><td>Total</td>
-            <td>361,532</td><td>100%</td>
-            <td style="color:var(--w2-dark)">418,261</td><td>100%</td>
-            <td style="color:var(--w3-dark)">918,602</td><td>100%</td>
-            <td style="color:var(--w4-dark)">823,426</td><td>100%</td>
-            <td style="color:var(--w5-dark)">686,953</td><td>100%</td>
-          </tr>
-        </tfoot>
-      </table>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:8px">Wk5 shifts the mix: <strong>Cocoa jumps +5.2pp to 15.5%</strong> (its highest ever) and Coffee reaches a new high 62.9%, while Tea slips to 21.6%. A percentage-off offer lifts the higher-priced Cocoa base more than a fixed-price ฿20 offer did.</p>
+      </table></div>
+      <p style="font-size:12px;color:var(--gray-soft);margin-top:8px">The efficiency ratio improved for the second round running, but absolute contribution fell 96.0%. <strong>Efficiency without scale is not a result.</strong> The decision this round should turn on why the volume was 239, not on the ฿8.31.</p>
     </div>
   </div>
 
-  <!-- PRODUCT COMPARISON -->
-  <div class="section-label">Top Products — Week-over-Week</div>
-  <div class="card">
-    <div class="card-title">Redemptions by Product — All 5 Weeks</div>
-    <div class="card-sub">Top 5 products · R-variants merged · Americano remains the anchor at 51.1% of Wk5 uses</div>
-    <div style="position:relative;height:300px"><canvas id="productCompareChart"></canvas></div>
-  </div>
-
-  <!-- SHOP TYPE COMPARISON -->
-  <div class="section-label">Shop Type Breakdown — Week-over-Week</div>
-  <div class="grid-eq2">
-    <div class="card">
-      <div class="card-title">Redemptions by Store Format</div>
-      <div class="card-sub">FZ / COCO / CODO — all 5 weeks (source: POS Shop Type, DODO → FZ)</div>
-      <div style="position:relative;height:260px"><canvas id="shopTypeCompareChart"></canvas></div>
-    </div>
-    <div class="card">
-      <div class="card-title">Store Format Detail</div>
-      <div class="card-sub">Redemptions and Net Sales ex.vat</div>
-      <table style="font-size:13px">
-        <thead><tr><th>Format</th><th>Wk3</th><th>Wk3 Sales</th><th>Wk4</th><th>Wk4 Sales</th><th style="color:var(--w5-dark)">Wk5</th><th style="color:var(--w5-dark)">Wk5 Sales</th></tr></thead>
-        <tbody>
-          <tr><td><strong style="color:var(--red)">FZ</strong></td>
-            <td style="color:var(--w3-dark)">8,220</td><td style="color:var(--w3-dark)">659,606</td>
-            <td style="color:var(--w4-dark)">7,026</td><td style="color:var(--w4-dark)">563,757</td>
-            <td style="color:var(--w5-dark);font-weight:800">5,470</td><td style="color:var(--w5-dark);font-weight:800">479,785</td>
-          </tr>
-          <tr><td><strong>COCO</strong></td>
-            <td style="color:var(--w3-dark)">2,706</td><td style="color:var(--w3-dark)">216,403</td>
-            <td style="color:var(--w4-dark)">2,522</td><td style="color:var(--w4-dark)">201,945</td>
-            <td style="color:var(--w5-dark);font-weight:800">1,786</td><td style="color:var(--w5-dark);font-weight:800">156,748</td>
-          </tr>
-          <tr><td><strong>CODO</strong></td>
-            <td style="color:var(--w3-dark)">926</td><td style="color:var(--w3-dark)">74,458</td>
-            <td style="color:var(--w4-dark)">800</td><td style="color:var(--w4-dark)">65,625</td>
-            <td style="color:var(--w5-dark);font-weight:800">594</td><td style="color:var(--w5-dark);font-weight:800">50,421</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr><td>Total</td>
-            <td style="color:var(--w3-dark)">11,852</td><td style="color:var(--w3-dark)">950,467</td>
-            <td style="color:var(--w4-dark)">10,348</td><td style="color:var(--w4-dark)">831,327</td>
-            <td style="color:var(--w5-dark)">7,850</td><td style="color:var(--w5-dark)">686,953</td>
-          </tr>
-        </tfoot>
-      </table>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:8px">Format mix is remarkably stable through the mechanic change: FZ 69.7% (Wk4 67.9%), COCO 22.7% (24.4%), CODO 7.6% (7.7%). The 50%-off offer did not shift the channel balance.</p>
-      <p class="data-flag">Wk5 total reconciles exactly: FZ 5,470 + COCO 1,786 + CODO 594 = 7,850 — the same basis used for every Wk5 figure in this dashboard.</p>
-    </div>
-  </div>
-
-  <!-- NETWORK CONTEXT — NEW -->
-  <div class="section-label">Network Context — Coupon vs Non-Coupon Bills (Week 5 only)</div>
-  <div class="grid-2">
-    <div class="card">
-      <div class="card-title">Coupon Penetration &amp; Ticket Uplift — 3–5 Aug 2026</div>
-      <div class="card-sub">All-store bill data vs coupon transactions · ex.vat</div>
-      <table>
-        <thead><tr><th>Date</th><th>Total Bills</th><th>Coupon Bills</th><th>Penetration</th><th>Coupon Ticket</th><th>Non-Coupon Ticket</th><th>Uplift</th></tr></thead>
-        <tbody>
-          <tr><td><strong>3 Aug</strong></td><td>57,872</td><td>4,275</td><td>7.39%</td><td>฿85.1</td><td>฿76.9</td><td class="d-up">+10.7%</td></tr>
-          <tr><td><strong>4 Aug</strong></td><td>55,955</td><td>2,215</td><td>3.96%</td><td>฿90.0</td><td>฿77.5</td><td class="d-up">+16.1%</td></tr>
-          <tr><td><strong>5 Aug</strong></td><td>56,083</td><td>1,360</td><td>2.42%</td><td>฿91.1</td><td>฿78.3</td><td class="d-up">+16.3%</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td>Total</td><td>169,910</td><td>7,850</td><td>4.62%</td><td>฿87.5</td><td>฿77.5</td><td>+12.9%</td></tr>
-        </tfoot>
-      </table>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">Coupon bills are <strong>4.62% of all bills</strong> but <strong>5.18% of network net sales ex.vat</strong> (฿686,953 of ฿13,251,918) — the coupon skews to higher-value baskets. Ticket uplift <strong>widens</strong> across the 3 days as casual redeemers clear out and higher-spend customers remain.</p>
-    </div>
-    <div class="card">
-      <div class="card-title">Coupon vs Non-Coupon Average Ticket (ex.vat)</div>
-      <div class="card-sub">Daily comparison — 3–5 Aug 2026</div>
-      <div style="position:relative;height:260px"><canvas id="ticketChart"></canvas></div>
-    </div>
-  </div>
-
-  <!-- SUMMARY COMPARISON TABLE -->
-  <div class="section-label">Full KPI Summary — Week 1 through Week 5</div>
-  <div class="card">
-    <div class="card-title">Campaign Performance Summary</div>
-    <div class="card-sub">All key metrics across 5 campaign rounds · Wk5 = new 50%-off mechanic (not like-for-like)</div>
-    <table style="font-size:13px">
-      <thead>
-        <tr>
-          <th>Metric</th><th>Wk1 (15–17 Jun)</th><th>Wk2 (22–24 Jun)</th><th>Wk3 (13–15 Jul)</th><th>Wk4 (20–22 Jul)</th>
-          <th style="color:var(--w5-dark)">Wk5 (3–5 Aug)</th><th>Wk5 vs Wk4</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Mechanic</strong></td><td>2nd cup ฿20</td><td>2nd cup ฿20</td><td>2nd cup ฿20</td><td>2nd cup ฿20</td><td style="color:var(--w5-dark);font-weight:800">2nd cup −50%</td><td class="d-flat">Changed ⚠</td></tr>
-        <tr><td>Total Redemptions</td><td>4,553</td><td style="color:var(--w2-dark)">5,284</td><td style="color:var(--w3-dark)">11,865</td><td style="color:var(--w4-dark)">10,348</td><td style="color:var(--w5-dark);font-weight:800">7,850</td><td class="d-down">−2,498 (−24.1%)</td></tr>
-        <tr><td>Unique Customers</td><td>4,307</td><td style="color:var(--w2-dark)">4,950</td><td style="color:var(--w3-dark)">8,221</td><td style="color:var(--w4-dark)">9,694</td><td style="color:var(--w5-dark);font-weight:800">7,848</td><td class="d-down">−1,846 (−19.0%)</td></tr>
-        <tr><td>Multi-use Rate</td><td>5.4%</td><td>6.3%</td><td style="color:var(--w3-dark)">26.8%</td><td style="color:var(--w4-dark)">4.4%</td><td style="color:var(--w5-dark)">0.03%</td><td class="d-down">−4.4pp (1 coupon/member)</td></tr>
-        <tr><td>Net Promo Sales ex.vat</td><td>฿365,864</td><td style="color:var(--w2-dark)">฿422,008</td><td style="color:var(--w3-dark)">฿950,466</td><td style="color:var(--w4-dark)">฿831,328</td><td style="color:var(--w5-dark);font-weight:800">฿686,953</td><td class="d-down">−฿144,375 (−17.4%)</td></tr>
-        <tr><td>Total Discount ex.vat</td><td>฿173,014</td><td style="color:var(--w2-dark)">฿200,893</td><td style="color:var(--w3-dark)">฿450,154</td><td style="color:var(--w4-dark)">฿393,107</td><td style="color:var(--w5-dark);font-weight:800">฿248,150</td><td class="d-up">−฿144,957 (−36.9%) ✓</td></tr>
-        <tr><td>Avg. Ticket ex.vat</td><td>฿80.4</td><td>฿79.9</td><td style="color:var(--w3-dark)">฿80.1</td><td style="color:var(--w4-dark)">฿80.3</td><td style="color:var(--w5-dark);font-weight:800">฿87.5</td><td class="d-up">+฿7.2 (+9.0%) ▲</td></tr>
-        <tr><td>Discount per Use ex.vat</td><td>฿38.0</td><td>฿38.0</td><td style="color:var(--w3-dark)">฿37.9</td><td style="color:var(--w4-dark)">฿38.0</td><td style="color:var(--w5-dark);font-weight:800">฿31.6</td><td class="d-up">−฿6.4 (−16.8%) ✓</td></tr>
-        <tr><td>Discount Rate %</td><td>49.7%</td><td>49.8%</td><td style="color:var(--w3-dark)">47.4%</td><td style="color:var(--w4-dark)">47.3%</td><td style="color:var(--w5-dark);font-weight:800">36.1%</td><td class="d-up">−11.2pp ▲▲</td></tr>
-        <tr><td>Sales per ฿1 Discount</td><td>฿2.11</td><td>฿2.10</td><td>฿2.11</td><td style="color:var(--w4-dark)">฿2.11</td><td style="color:var(--w5-dark);font-weight:800">฿2.77</td><td class="d-up">+31.1% ▲▲</td></tr>
-        <tr><td>Shop Participation</td><td>65.0% (761)</td><td style="color:var(--w2-dark)">70.8% (828)</td><td style="color:var(--w3-dark)">82.8% (969)</td><td style="color:var(--w4-dark)">85.2% (997)</td><td style="color:var(--w5-dark);font-weight:800">82.5% (965)</td><td class="d-down">−2.7pp (−32 shops)</td></tr>
-        <tr><td>Peak Day</td><td>Day 2 (1,874)</td><td style="color:var(--w2-dark)">Day 1 (2,090)</td><td style="color:var(--w3-dark)">Day 1 (4,533)</td><td style="color:var(--w4-dark)">Day 1 (5,495)</td><td style="color:var(--w5-dark)">Day 1 (4,275)</td><td class="d-flat">Day 1 = 54.5% of week</td></tr>
-        <tr><td>Peak Hour</td><td>09:00 (848)</td><td style="color:var(--w2-dark)">08:00 (1,291)</td><td style="color:var(--w3-dark)">07:00 (2,359)</td><td style="color:var(--w4-dark)">07:00 (2,142)</td><td style="color:var(--w5-dark)">07:00 (1,522)</td><td class="d-flat">Maintained</td></tr>
-        <tr><td>Coffee Share</td><td>57.1%</td><td>58.8%</td><td style="color:var(--w3-dark)">60.2%</td><td style="color:var(--w4-dark)">60.6%</td><td style="color:var(--w5-dark);font-weight:800">62.9%</td><td class="d-up">+2.3pp (new high)</td></tr>
-        <tr><td>Tea Share</td><td>25.6%</td><td>24.2%</td><td style="color:var(--w3-dark)">23.8%</td><td style="color:var(--w4-dark)">23.9%</td><td style="color:var(--w5-dark)">21.6%</td><td class="d-down">−2.3pp</td></tr>
-        <tr><td>Cocoa Share</td><td>11.7%</td><td>11.6%</td><td style="color:var(--w3-dark)">10.7%</td><td style="color:var(--w4-dark)">10.3%</td><td style="color:var(--w5-dark);font-weight:800">15.5%</td><td class="d-up">+5.2pp (new high)</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- LINE OA COMPARISON -->
-  <div class="section-label">LINE OA Communication — Week-over-Week (All 5 Weeks)</div>
+  <!-- LINE OA -->
+  <div class="section-label">LINE OA Communication — Week-over-Week (All 6 Weeks)</div>
   <div class="grid-eq2">
     <div class="card">
       <div class="card-title">LINE OA KPI Comparison</div>
-      <div class="card-sub">Wk1 (15–17 Jun) · Wk2 (22–24 Jun) · Wk3 (13–15 Jul) · Wk4 (20–22 Jul) · Wk5 (3–5 Aug, 50% mechanic)</div>
-      <table style="font-size:13px">
-        <thead>
-          <tr><th>Metric</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th style="color:var(--w4-dark)">Week 4</th><th style="color:var(--w5-dark)">Week 5</th><th>Wk5 vs Wk4</th></tr>
-        </thead>
+      <div class="card-sub">Wk6 figures supplied by Tannie, 27 Aug 2026 — pending backend export cross-check</div>
+      <div class="tbl-scroll"><table style="font-size:13px">
+        <thead><tr><th>Metric</th><th>Wk1</th><th>Wk2</th><th>Wk3</th><th style="color:var(--w4-dark)">Wk4</th><th style="color:var(--w5-dark)">Wk5</th><th style="color:var(--w6-dark)">Wk6</th><th>Wk6 vs Wk5</th></tr></thead>
         <tbody>
-          <tr><td>Messages Sent</td><td>265,273</td><td style="color:var(--w2-dark)">274,513</td><td style="color:var(--w3-dark)">285,508</td><td style="color:var(--w4-dark)">287,733</td><td style="color:var(--w5-dark);font-weight:800">290,442</td><td class="d-up">+2,709 (+0.9%)</td></tr>
-          <tr><td>Opens</td><td>93,465</td><td style="color:var(--w2-dark)">95,071</td><td style="color:var(--w3-dark)">107,786</td><td style="color:var(--w4-dark)">113,086</td><td style="color:var(--w5-dark);font-weight:800">118,104</td><td class="d-up">+5,018 (+4.4%)</td></tr>
-          <tr><td>Open Rate</td><td>35.2%</td><td>34.6%</td><td style="color:var(--w3-dark)">37.8%</td><td style="color:var(--w4-dark)">39.3%</td><td style="color:var(--w5-dark);font-weight:800">40.7%</td><td class="d-up">+1.4pp ▲ New High</td></tr>
-          <tr><td>Clicks</td><td>16,515</td><td>15,325</td><td style="color:var(--w3-dark)">16,860</td><td style="color:var(--w4-dark)">17,193</td><td style="color:var(--w5-dark);font-weight:800">15,952</td><td class="d-down">−1,241 (−7.2%)</td></tr>
-          <tr><td>CTR</td><td>6.2%</td><td>5.6%</td><td style="color:var(--w3-dark)">5.9%</td><td style="color:var(--w4-dark)">6.0%</td><td style="color:var(--w5-dark);font-weight:800">5.5%</td><td class="d-down">−0.5pp</td></tr>
-          <tr style="background:#fff5f5"><td><strong>CTOR</strong> <span style="font-size:11px;color:var(--gray-soft)">(clicks ÷ opens)</span></td><td>17.7%</td><td>16.1%</td><td style="color:var(--w3-dark)">15.6%</td><td style="color:var(--w4-dark)">15.2%</td><td style="color:var(--red);font-weight:800">13.5%</td><td class="d-down">−1.7pp ▼ Campaign Low</td></tr>
-          <tr style="background:#fff5f5"><td><strong>Click → Redeem</strong></td><td>27.6%</td><td style="color:var(--w2-dark)">34.5%</td><td style="color:var(--w3-dark)">70.4%</td><td style="color:var(--w4-dark)">60.2%</td><td style="color:var(--red);font-weight:800">49.2%</td><td class="d-down">−11.0pp ▼</td></tr>
-          <tr><td>Overall Conv. Rate (from Sent)</td><td>1.72%</td><td style="color:var(--w2-dark)">1.92%</td><td style="color:var(--w3-dark)">4.16%</td><td style="color:var(--w4-dark)">3.60%</td><td style="color:var(--w5-dark);font-weight:800">2.70%</td><td class="d-down">−0.90pp</td></tr>
-          <tr><td>Revenue per Click ex.vat</td><td>฿22.2</td><td style="color:var(--w2-dark)">฿27.5</td><td style="color:var(--w3-dark)">฿56.4</td><td style="color:var(--w4-dark)">฿48.4</td><td style="color:var(--w5-dark);font-weight:800">฿43.1</td><td class="d-down">−฿5.3 (−11.0%)</td></tr>
-          <tr><td>Discount Cost per Click ex.vat</td><td>฿10.5</td><td>฿13.1</td><td style="color:var(--w3-dark)">฿26.7</td><td style="color:var(--w4-dark)">฿22.9</td><td style="color:var(--w5-dark);font-weight:800">฿15.6</td><td class="d-up">−฿7.3 (−32.0%) ✓</td></tr>
+          <tr><td>Messages Sent</td><td>265,273</td><td>274,513</td><td>285,508</td><td style="color:var(--w4-dark)">287,733</td><td style="color:var(--w5-dark)">290,442</td><td style="color:var(--w6-dark);font-weight:800">293,743</td><td class="d-up">+3,301 (+1.1%) · record</td></tr>
+          <tr><td>Opens</td><td>93,465</td><td>95,071</td><td>107,786</td><td style="color:var(--w4-dark)">113,086</td><td style="color:var(--w5-dark)">118,104</td><td style="color:var(--w6-dark);font-weight:800">114,125</td><td class="d-down">−3,979 (−3.4%)</td></tr>
+          <tr><td>Open Rate</td><td>35.2%</td><td>34.6%</td><td>37.8%</td><td style="color:var(--w4-dark)">39.3%</td><td style="color:var(--w5-dark)">40.7%</td><td style="color:var(--w6-dark);font-weight:800">38.9%</td><td class="d-down">−1.8pp</td></tr>
+          <tr><td>Clicks</td><td>16,515</td><td>15,325</td><td>16,860</td><td style="color:var(--w4-dark)">17,193</td><td style="color:var(--w5-dark)">15,952</td><td style="color:var(--w6-dark);font-weight:800">7,261</td><td class="d-down">−8,691 (−54.5%)</td></tr>
+          <tr><td>CTR</td><td>6.2%</td><td>5.6%</td><td>5.9%</td><td style="color:var(--w4-dark)">6.0%</td><td style="color:var(--w5-dark)">5.5%</td><td style="color:var(--w6-dark);font-weight:800">2.5%</td><td class="d-down">−3.0pp ▼ record low</td></tr>
+          <tr style="background:#fff5f5"><td><strong>CTOR</strong> <span style="font-size:11px;color:var(--gray-soft)">(clicks ÷ opens)</span></td><td>17.7%</td><td>16.1%</td><td>15.6%</td><td style="color:var(--w4-dark)">15.2%</td><td style="color:var(--w5-dark)">13.5%</td><td style="color:var(--red);font-weight:800">6.4%</td><td class="d-down">−7.1pp ▼▼</td></tr>
+          <tr style="background:#fff5f5"><td><strong>Click → Redeem</strong></td><td>27.6%</td><td style="color:var(--w2-dark)">34.5%</td><td style="color:var(--w3-dark)">70.3%</td><td style="color:var(--w4-dark)">60.2%</td><td style="color:var(--w5-dark)">49.2%</td><td style="color:var(--red);font-weight:800">3.3%</td><td class="d-down">−45.9pp ▼▼▼</td></tr>
+          <tr><td>Overall Conv. Rate (from Sent)</td><td>1.72%</td><td>1.92%</td><td>4.15%</td><td style="color:var(--w4-dark)">3.60%</td><td style="color:var(--w5-dark)">2.70%</td><td style="color:var(--w6-dark);font-weight:800">0.08%</td><td class="d-down">−2.62pp</td></tr>
+          <tr><td>Bill Sales per Click ex.vat</td><td>฿22.1</td><td>฿27.5</td><td>฿56.3</td><td style="color:var(--w4-dark)">฿48.3</td><td style="color:var(--w5-dark)">฿43.0</td><td style="color:var(--w6-dark);font-weight:800">฿2.75</td><td class="d-down">−93.6%</td></tr>
+          <tr><td>Discount Cost per Click ex.vat</td><td>฿10.5</td><td>฿13.1</td><td>฿26.7</td><td style="color:var(--w4-dark)">฿22.9</td><td style="color:var(--w5-dark)">฿15.6</td><td style="color:var(--w6-dark);font-weight:800">฿0.33</td><td class="d-flat">−97.9%</td></tr>
         </tbody>
-      </table>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:8px">Wk5 reached <strong>more inboxes and more opens than any previous round</strong> (Open Rate 40.7%, a campaign high), but converted fewer of those opens into clicks (CTOR 13.5%, a campaign low) and fewer of those clicks into store visits (49.2%).</p>
+      </table></div>
+      <p class="data-flag"><strong>7,022 members claimed a Wk6 coupon and never used it — 96.7% of all claimers.</strong> This is the single most abnormal figure in the whole six-round series. Click→Redeem has never fallen below 27.6% before. Either the coupon could not be redeemed at most shops (SKU or shop eligibility), or it was claimed passively and abandoned. This needs an operational answer before the September round is designed.</p>
     </div>
     <div class="card">
       <div class="card-title">LINE OA Funnel Comparison</div>
-      <div class="card-sub">Funnel volume — all 5 weeks</div>
+      <div class="card-sub">Funnel volume — all 6 weeks (log scale)</div>
       <div style="position:relative;height:300px"><canvas id="lineOAChart"></canvas></div>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">The top of the funnel is <strong>still growing</strong> — Sent and Opens both set records in Wk5. The losses are concentrated in the middle and bottom of the funnel.</p>
+      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">Reach set another record (293,743 sent) and opens stayed near the campaign high. <strong>The break is entirely below the open step</strong> — clicks halved and redemption almost vanished.</p>
     </div>
   </div>
 
   <!-- FUNNEL DECOMPOSITION -->
-  <div class="section-label">Why Redemptions Fell −2,498 — Funnel Decomposition (Wk5 vs Wk4)</div>
+  <div class="section-label">Why Redemptions Fell −7,611 — Funnel Decomposition (Wk6 vs Wk5)</div>
   <div class="grid-eq2">
     <div class="card">
       <div class="card-title">Driver Attribution of the Volume Gap</div>
-      <div class="card-sub">Redemptions = Sent × CTR × Click→Redeem · sequential decomposition of the −2,498 change</div>
+      <div class="card-sub">Redemptions = Sent × CTR × Click→Redeem · sequential decomposition of the −7,611 change</div>
       <div style="position:relative;height:260px"><canvas id="waterfallChart"></canvas></div>
     </div>
     <div class="card">
       <div class="card-title">Attribution Table</div>
-      <div class="card-sub">Contribution of each funnel stage to the Wk5 shortfall</div>
+      <div class="card-sub">Contribution of each funnel stage to the Wk6 shortfall</div>
       <table>
-        <thead><tr><th>Driver</th><th>Wk4 → Wk5</th><th>Redemption Impact</th><th>Share of Gap</th></tr></thead>
+        <thead><tr><th>Driver</th><th>Wk5 → Wk6</th><th>Redemption Impact</th><th>Share of Gap</th></tr></thead>
         <tbody>
-          <tr><td><strong>Audience Reach</strong> (Sent)</td><td>287,733 → 290,442</td><td class="d-up">+97</td><td>—</td></tr>
-          <tr><td><strong>Click Rate</strong> (CTR)</td><td>6.0% → 5.5%</td><td class="d-down">−843</td><td>32.5%</td></tr>
-          <tr style="background:#fff5f5"><td><strong>Click → Redeem</strong></td><td>60.2% → 49.2%</td><td class="d-down">−1,752</td><td><strong>67.5%</strong></td></tr>
+          <tr><td><strong>Audience Reach</strong> (Sent)</td><td>290,442 → 293,743</td><td class="d-up">+89</td><td>—</td></tr>
+          <tr><td><strong>Click Rate</strong> (CTR)</td><td>5.49% → 2.47%</td><td class="d-down">−4,367</td><td>57.4%</td></tr>
+          <tr style="background:#fff5f5"><td><strong>Click → Redeem</strong></td><td>49.2% → 3.3%</td><td class="d-down">−3,333</td><td><strong>43.8%</strong></td></tr>
         </tbody>
-        <tfoot><tr><td>Net Change</td><td>10,348 → 7,850</td><td>−2,498</td><td>100%</td></tr></tfoot>
+        <tfoot><tr><td>Net Change</td><td>7,850 → 239</td><td>−7,611</td><td>100%</td></tr></tfoot>
       </table>
       <p style="font-size:13px;color:var(--gray-dark);margin-top:12px;line-height:1.6">
-        <strong>Two-thirds of the volume loss happens after the customer has already claimed the coupon.</strong> Members opened the message at a record rate and claimed at only a slightly lower rate — but a materially larger share of claimers never walked into a store. This points to <strong>offer strength at the point of decision</strong>, not to creative reach or targeting.
+        Unlike Wk5, where the loss sat mostly after the claim, <strong>Wk6 broke at both steps at once</strong>. A ฿10 saving on one specific drink is a materially weaker click proposition than “2nd cup ฿20” — that explains the CTR collapse. It does not explain a 3.3% redemption rate among people who did click, which points at execution: SKU availability, shop eligibility, or POS setup.
       </p>
-      <p class="data-flag">A “฿20” headline states the final price the customer will pay. “50% off” requires the customer to compute the saving themselves, and the saving varies by drink. The claim step survives this; the store-visit step does not.</p>
+      <p class="data-flag"><strong>Recommended first check:</strong> only 160 of 1,138 trading shops recorded a Wk6 redemption. If the offer was in fact broadcast network-wide, this is an availability problem (coconut water stock / POS button), not a demand problem — and it is recoverable.</p>
     </div>
   </div>
 
-  <!-- REDEMPTION RATE BENCHMARK -->
-  <div class="section-label">Redemption Rate — Benchmark Comparison (All 5 Weeks)</div>
+  <!-- HOURLY -->
+  <div class="section-label">Hourly Distribution — Week 6 vs Prior Rounds</div>
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">Redemption Rate — Two Measurement Bases</div>
-      <div class="card-sub">Formula: Coupons Redeemed ÷ Coupons Distributed × 100</div>
-      <table style="margin-top:8px;font-size:13px">
-        <thead><tr><th>Basis</th><th>Wk1</th><th>Wk2</th><th>Wk3</th><th style="color:var(--w4-dark)">Wk4</th><th style="color:var(--w5-dark)">Wk5</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>From Sent</strong><br><span style="font-size:11px;color:var(--gray-soft)">Redeemed ÷ LINE OA Sent</span></td>
-            <td>1.72%</td><td style="color:var(--w2-dark)">1.92%</td><td style="color:var(--w3-dark)">4.16%</td><td style="color:var(--w4-dark)">3.60%</td>
-            <td style="color:var(--w5-dark);font-weight:800">2.70%<br><span style="font-size:11px;color:var(--gray-soft)">7,850÷290,442</span></td>
-          </tr>
-          <tr style="background:var(--red-pale)">
-            <td><strong>From Clicked</strong><br><span style="font-size:11px;color:var(--gray-soft)">Redeemed ÷ Coupon Claimed</span></td>
-            <td style="font-weight:700">27.6%</td><td style="color:var(--w2-dark);font-weight:700">34.5%</td><td style="color:var(--w3-dark);font-weight:700">70.4%</td><td style="color:var(--w4-dark);font-weight:700">60.2%</td>
-            <td style="color:var(--w5-dark);font-weight:800">49.2%<br><span style="font-size:11px;color:var(--gray-soft)">7,850÷15,952</span></td>
-          </tr>
-        </tbody>
-      </table>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px;line-height:1.6">
-        Wk5 From Sent (2.70%) sits comfortably in the Mass Coupon band. From Clicked (49.2%) still <strong>exceeds the 20–40% Strong Offer benchmark</strong> — the 50% mechanic remains a high-quality offer, just less urgent than the ฿20 headline. Note Wk5 was a 1-coupon-per-member issuance, so it has no multi-use inflation; Wk3's 70.4% did.
-      </p>
+      <div class="card-title">Redemptions by Hour — Week 6 (share of round)</div>
+      <div class="card-sub">Compared with the Wk5 hourly shape, indexed to each round's own total</div>
+      <div style="position:relative;height:260px"><canvas id="hourlyShareChart"></canvas></div>
+      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">Wk6's morning block 06:00–09:00 is <strong>46.4% of the round</strong> versus 65.0% in Wk5. Redemption spreads visibly into midday (11:00–13:00 = 27.9% vs 19.6%). A cold coconut drink is an afternoon-leaning purchase, unlike the morning coffee habit the 2nd-cup offer rode on — an operational point for stock timing if this SKU is repeated.</p>
     </div>
     <div class="card">
-      <div class="card-title">Industry Benchmark — Digital Coupon</div>
-      <div class="card-sub">Source: DemandSage, Opensend · Wk5 highlighted</div>
-      <table>
-        <thead><tr><th>Coupon Type</th><th>Benchmark</th><th style="color:var(--w5-dark)">Wk5 Rate</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td>Mass Coupon</td><td>1–5%</td><td>2.70% <span style="font-size:11px;color:var(--gray-soft)">(Sent)</span></td><td><span class="badge b-ok">In Range</span></td></tr>
-          <tr><td>Standard Digital</td><td>7%+</td><td>2.70%</td><td><span class="badge b-warn">Below</span></td></tr>
-          <tr><td>Personalized Offer</td><td>8–15%+</td><td>2.70%</td><td><span class="badge b-warn">Below</span></td></tr>
-          <tr><td>CRM / Loyalty Active</td><td>10–25%</td><td>2.70%</td><td><span class="badge b-warn">Below</span></td></tr>
-          <tr style="background:var(--red-pale)"><td><strong>Strong Offer / Urgency</strong></td><td><strong>20–40%+</strong></td><td><strong style="color:var(--w5-dark)">49.2%</strong> <span style="font-size:11px;color:var(--gray-soft)">(Clicked)</span></td><td><span class="badge b-good">Exceeds ▲</span></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">
-        <strong>The single largest untapped lever is still CTOR / CTR.</strong> Wk5 delivered 118,104 opens — a campaign record — but only 15,952 clicks. Restoring CTOR to the Wk4 level of 15.2% would have produced ~17,952 clicks and, at the same 49.2% redemption rate, roughly <strong>+985 additional redemptions at zero extra discount cost</strong>.
-      </p>
+      <div class="card-title">Store Format Breakdown — Week-over-Week</div>
+      <div class="card-sub">Source: POS Shop Type (DODO → FZ) · share of round</div>
+      <div style="position:relative;height:260px"><canvas id="shopTypeShareChart"></canvas></div>
+      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">Wk6 mix: <strong>FZ 67.4% (161 uses, ฿7,425) · COCO 26.8% (64, ฿3,075) · CODO 5.9% (14, ฿668)</strong>. COCO's share is the highest of any round (+4.1pp vs Wk5), consistent with company-operated sites carrying the coconut SKU more reliably — another signal that Wk6 volume was constrained by availability rather than appeal.</p>
     </div>
+  </div>
+
+  <!-- NETWORK CONTEXT -->
+  <div class="section-label">Network Context — Coupon vs Non-Coupon Bills (Week 6)</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Coupon Penetration &amp; Ticket Uplift — 17–19 Aug 2026</div>
+      <div class="card-sub">All-store bill data (173,044 bills, 1,138 trading shops) vs coupon bills · ex.vat</div>
+      <div class="tbl-scroll"><table style="font-size:13px">
+        <thead><tr><th>Date</th><th>Total Bills</th><th>Coupon Bills</th><th>Penetration</th><th>Coupon Ticket</th><th>Non-Coupon Ticket</th><th>Uplift</th></tr></thead>
+        <tbody>
+          <tr><td><strong>17 Aug</strong></td><td>59,159</td><td>107</td><td>0.181%</td><td>฿79.6</td><td>฿75.2</td><td class="d-up">+5.8%</td></tr>
+          <tr><td><strong>18 Aug</strong></td><td>57,902</td><td>77</td><td>0.133%</td><td>฿88.3</td><td>฿75.9</td><td class="d-up">+16.4%</td></tr>
+          <tr><td><strong>19 Aug</strong></td><td>55,983</td><td>54</td><td>0.096%</td><td>฿86.0</td><td>฿79.1</td><td class="d-up">+8.8%</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td>173,044</td><td>238</td><td>0.138%</td><td>฿83.8</td><td>฿76.7</td><td>+9.4%</td></tr></tfoot>
+      </table></div>
+      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">Coupon bills carry a <strong>+9.4% ticket premium</strong> — the effect holds even on a small, product-specific offer, and is the one genuinely positive read of the round. But penetration is <strong>0.138% of bills</strong> versus 4.62% in Wk5: the coupon had effectively no impact on network trading. Coupon bills were 0.150% of network net sales ex.vat (฿19,954 of ฿13,268,558).</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Network Trading — Wk5 vs Wk6 Windows</div>
+      <div class="card-sub">Total network performance, ex.vat · 3 days each</div>
+      <div class="tbl-scroll"><table>
+        <thead><tr><th>Measure</th><th style="color:var(--w5-dark)">Wk5 (3–5 Aug)</th><th style="color:var(--w6-dark)">Wk6 (17–19 Aug)</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>Total Bills</td><td>169,910</td><td>173,044</td><td class="d-up">+1.8%</td></tr>
+          <tr><td>Network Net Sales ex.vat</td><td>฿13,251,918</td><td>฿13,268,558</td><td class="d-up">+0.1%</td></tr>
+          <tr><td>Network Avg Ticket ex.vat</td><td>฿78.0</td><td>฿76.7</td><td class="d-down">−1.7%</td></tr>
+          <tr><td>Trading Shops</td><td>1,136</td><td>1,138</td><td class="d-flat">+2</td></tr>
+          <tr style="background:#fffaf3"><td><strong>Coupon Share of Net Sales</strong></td><td style="color:var(--w5-dark);font-weight:800">5.18%</td><td style="color:var(--w6-dark);font-weight:800">0.15%</td><td class="d-down">−5.03pp</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:12px;color:var(--gray-soft);margin-top:10px">The network traded <strong>more bills</strong> in the Wk6 window than in the Wk5 window (+1.8%) on flat total sales — the network was not weak. Average ticket fell ฿1.3 (−1.7%), which is consistent with the absence of a basket-building coupon rather than with softer demand. Wk6 contributed almost nothing to either measure.</p>
+    </div>
+  </div>
+
+  <!-- FULL SUMMARY -->
+  <div class="section-label">Full KPI Summary — Week 1 through Week 6</div>
+  <div class="card">
+    <div class="card-title">Campaign Performance Summary</div>
+    <div class="card-sub">Wk6 = ฿10 off single-SKU — a different offer class, shown for continuity, not as a like-for-like round</div>
+    <div class="tbl-scroll"><table style="font-size:13px">
+      <thead>
+        <tr><th>Metric</th><th>Wk1</th><th>Wk2</th><th>Wk3</th><th>Wk4</th><th style="color:var(--w5-dark)">Wk5</th><th style="color:var(--w6-dark)">Wk6</th><th>Wk6 vs Wk5</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mechanic</strong></td><td>2nd cup ฿20</td><td>2nd cup ฿20</td><td>2nd cup ฿20</td><td>2nd cup ฿20</td><td style="color:var(--w5-dark);font-weight:800">2nd cup −50%</td><td style="color:var(--w6-dark);font-weight:800">฿10 off, 1 SKU</td><td class="d-flat">Class changed ⚠</td></tr>
+        <tr><td><strong>Dates</strong></td><td>15–17 Jun</td><td>22–24 Jun</td><td>13–15 Jul</td><td>20–22 Jul</td><td style="color:var(--w5-dark)">3–5 Aug</td><td style="color:var(--w6-dark)">17–19 Aug</td><td class="d-flat">Week 3 ✓</td></tr>
+        <tr><td>Total Redemptions</td><td>4,553</td><td style="color:var(--w2-dark)">5,284</td><td style="color:var(--w3-dark)">11,852</td><td style="color:var(--w4-dark)">10,348</td><td style="color:var(--w5-dark)">7,850</td><td style="color:var(--w6-dark);font-weight:800">239</td><td class="d-down">−7,611 (−97.0%)</td></tr>
+        <tr><td>Unique Customers</td><td>4,307</td><td style="color:var(--w2-dark)">4,950</td><td style="color:var(--w3-dark)">8,210</td><td style="color:var(--w4-dark)">9,694</td><td style="color:var(--w5-dark)">7,848</td><td style="color:var(--w6-dark);font-weight:800">239</td><td class="d-down">−7,609 (−97.0%)</td></tr>
+        <tr style="background:#fffaf3"><td><strong>New Members (first-ever use)</strong></td><td>4,307</td><td>3,240</td><td>5,379</td><td>4,426</td><td style="color:var(--w5-dark)">2,803</td><td style="color:var(--w6-dark);font-weight:800">91</td><td class="d-down">−2,712</td></tr>
+        <tr style="background:#fffaf3"><td><strong>Returning Members (used in a prior round)</strong></td><td>—</td><td>1,710 (34.5%)</td><td>2,831 (34.5%)</td><td>5,268 (54.3%)</td><td style="color:var(--w5-dark)">5,045 (64.3%)</td><td style="color:var(--w6-dark);font-weight:800">148 (61.9%)</td><td class="d-flat">returning share high</td></tr>
+        <tr style="background:#fffaf3"><td><strong>Cumulative Unique Members</strong></td><td>4,307</td><td>7,547</td><td>12,926</td><td>17,352</td><td style="color:var(--w5-dark)">20,155</td><td style="color:var(--w6-dark);font-weight:800">20,246</td><td class="d-up">+91</td></tr>
+        <tr><td>Retained from Previous Round</td><td>—</td><td>39.7%</td><td>43.9%</td><td>50.5%</td><td style="color:var(--w5-dark)">39.1%</td><td style="color:var(--w6-dark);font-weight:800">1.0%</td><td class="d-down">−38.1pp</td></tr>
+        <tr><td>Multi-use Rate <span style="font-size:11px;color:var(--gray-soft)">(members with &gt;1 use)</span></td><td>5.4%</td><td>5.9%</td><td style="color:var(--w3-dark)">26.8%</td><td style="color:var(--w4-dark)">4.4%</td><td style="color:var(--w5-dark)">0.03%</td><td style="color:var(--w6-dark)">0.00%</td><td class="d-flat">1 coupon / member</td></tr>
+        <tr><td>Coupon Bill Sales ex.vat</td><td>฿364,812</td><td style="color:var(--w2-dark)">฿422,008</td><td style="color:var(--w3-dark)">฿949,938</td><td style="color:var(--w4-dark)">฿830,776</td><td style="color:var(--w5-dark)">฿686,032</td><td style="color:var(--w6-dark);font-weight:800">฿19,954</td><td class="d-down">−97.1%</td></tr>
+        <tr><td>Total Discount ex.vat</td><td>฿173,014</td><td style="color:var(--w2-dark)">฿200,893</td><td style="color:var(--w3-dark)">฿450,154</td><td style="color:var(--w4-dark)">฿393,107</td><td style="color:var(--w5-dark)">฿248,150</td><td style="color:var(--w6-dark);font-weight:800">฿2,402</td><td class="d-flat">−99.0%</td></tr>
+        <tr><td>Contribution ex.vat (Sales − Disc)</td><td>฿191,798</td><td>฿221,115</td><td>฿499,784</td><td>฿437,669</td><td style="color:var(--w5-dark)">฿437,882</td><td style="color:var(--w6-dark);font-weight:800">฿17,552</td><td class="d-down">−96.0%</td></tr>
+        <tr><td>Avg Bill ex.vat</td><td>฿80.3</td><td>฿79.9</td><td>฿80.2</td><td>฿80.3</td><td style="color:var(--w5-dark)">฿87.4</td><td style="color:var(--w6-dark);font-weight:800">฿83.8</td><td class="d-down">−฿3.6 (−4.1%)</td></tr>
+        
+        <tr><td>Discount per Use ex.vat</td><td>฿38.0</td><td>฿38.0</td><td>฿38.0</td><td>฿38.0</td><td style="color:var(--w5-dark)">฿31.6</td><td style="color:var(--w6-dark);font-weight:800">฿10.05</td><td class="d-flat">−68.2%</td></tr>
+        <tr><td>Discount Rate % (Disc ÷ bill sales)</td><td>47.4%</td><td>47.6%</td><td>47.4%</td><td>47.3%</td><td style="color:var(--w5-dark)">36.2%</td><td style="color:var(--w6-dark);font-weight:800">12.0%</td><td class="d-up">−24.2pp</td></tr>
+        <tr><td>Sales per ฿1 Discount</td><td>฿2.11</td><td>฿2.10</td><td>฿2.11</td><td>฿2.11</td><td style="color:var(--w5-dark)">฿2.76</td><td style="color:var(--w6-dark);font-weight:800">฿8.31</td><td class="d-up">+201%</td></tr>
+        <tr><td>Shop Participation</td><td>65.0% (761)</td><td style="color:var(--w2-dark)">70.8% (828)</td><td style="color:var(--w3-dark)">82.7% (968)</td><td style="color:var(--w4-dark)">85.2% (997)</td><td style="color:var(--w5-dark)">82.5% (965)</td><td style="color:var(--w6-dark);font-weight:800">13.7% (160)</td><td class="d-down">−68.8pp ▼▼</td></tr>
+        <tr><td>Peak Day</td><td>Day 2</td><td style="color:var(--w2-dark)">Day 1</td><td style="color:var(--w3-dark)">Day 1</td><td style="color:var(--w4-dark)">Day 1</td><td style="color:var(--w5-dark)">Day 1 (54.5%)</td><td style="color:var(--w6-dark)">Day 1 (44.8%)</td><td class="d-flat">flatter decay</td></tr>
+        <tr><td>Peak Hour</td><td>09:00</td><td style="color:var(--w2-dark)">08:00</td><td style="color:var(--w3-dark)">07:00</td><td style="color:var(--w4-dark)">07:00</td><td style="color:var(--w5-dark)">07:00</td><td style="color:var(--w6-dark)">08:00 (47)</td><td class="d-flat">midday-weighted</td></tr>
+        <tr><td>Dominant Category</td><td>Coffee 57.1%</td><td>Coffee 58.8%</td><td>Coffee 60.2%</td><td>Coffee 60.6%</td><td style="color:var(--w5-dark)">Coffee 62.9%</td><td style="color:var(--w6-dark);font-weight:800">Coconut 96.9%</td><td class="d-flat">single-SKU offer</td></tr>
+        <tr><td>Open Rate</td><td>35.2%</td><td>34.6%</td><td>37.8%</td><td style="color:var(--w4-dark)">39.3%</td><td style="color:var(--w5-dark)">40.7%</td><td style="color:var(--w6-dark)">38.9%</td><td class="d-down">−1.8pp</td></tr>
+        <tr><td>CTOR</td><td>17.7%</td><td>16.1%</td><td>15.6%</td><td style="color:var(--w4-dark)">15.2%</td><td style="color:var(--w5-dark)">13.5%</td><td style="color:var(--w6-dark);font-weight:800">6.4%</td><td class="d-down">−7.1pp</td></tr>
+        <tr><td>Click → Redeem</td><td>27.6%</td><td>34.5%</td><td>70.3%</td><td style="color:var(--w4-dark)">60.2%</td><td style="color:var(--w5-dark)">49.2%</td><td style="color:var(--w6-dark);font-weight:800">3.3%</td><td class="d-down">−45.9pp ▼▼▼</td></tr>
+      </tbody>
+    </table></div>
   </div>
 
   <!-- KEY INSIGHTS -->
-  <div class="section-label">Key Insights — Week 5 Focus</div>
+  <div class="section-label">Key Insights — Week 6 Focus</div>
   <div class="insight-grid">
     <div class="insight-box">
-      <div class="insight-icon ic-w5">50%</div>
+      <div class="insight-icon ic-down">96%</div>
       <div>
-        <div class="insight-title">Phase 2 Mechanic Is Live — and It Is Cheaper per Baht of Sales</div>
-        <div class="insight-desc">Wk5 switched to “2nd cup 50% off”. Discount per use fell to ฿31.6 (−16.8%) while average ticket rose to ฿87.5 (+9.0%). Sales generated per ฿1 of discount improved from ฿2.11 to <strong>฿2.77 (+31%)</strong>. On margin efficiency, the percentage-off mechanic clearly beats the ฿20 fixed price.</div>
+        <div class="insight-title">Week 6 Is a Single-SKU Product Push, Not a Personalize 2nd-Cup Round</div>
+        <div class="insight-desc">230 of 239 redemptions (96.2%) were coconut water; ฿10,820 of ฿11,168 promo-line sales (96.9%). Every prior round discounted a second cup across the drinks menu. Placing Wk6 in the same series without this caveat would make the campaign look as though it had collapsed. <strong>It changed purpose.</strong> Confirm with Marketing whether this was an intentional SKU-launch support or a mis-set coupon.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-down">−24%</div>
+      <div class="insight-icon ic-down">3.3%</div>
       <div>
-        <div class="insight-title">…But Volume Fell 24.1% — the Trade-off Is Real</div>
-        <div class="insight-desc">7,850 redemptions vs 10,348 in Wk4. A 50% discount on a ~฿63 cup (≈฿31.6 off) is a weaker perceived deal than a flat ฿20 price (≈฿38 off / “฿20” headline number). Volume loss of 2,498 uses cost ~฿144K in promo sales but saved ~฿145K in discount — <strong>roughly cost-neutral in cash, better in margin</strong>.</div>
+        <div class="insight-title">The Abnormal Number Is Click → Redeem, Not the Volume</div>
+        <div class="insight-desc">7,261 members clicked; only 239 redeemed. <strong>7,022 claimers (96.7%) never used the coupon</strong> — against a campaign range of 27.6%–70.3% unredeemed-inverse in every prior round. A weak offer suppresses clicks; it does not suppress redemption among people who already clicked by this magnitude. The most likely explanations are SKU stock-out, shop eligibility, or POS setup — all verifiable this week.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-up">฿87.5</div>
+      <div class="insight-icon ic-down">160</div>
       <div>
-        <div class="insight-title">Average Ticket Finally Breaks the ฿80 Plateau</div>
-        <div class="insight-desc">Wk1–Wk4 sat at ฿79.9–80.4 with zero movement despite 2.3× volume swings. Wk5 jumps to ฿87.5 (+9.0%) — the first genuine basket-size lift of the campaign. Percentage-off encourages customers to pick a <strong>more expensive 2nd cup</strong>, since the saving scales with price.</div>
+        <div class="insight-title">Only 160 of 1,138 Trading Shops Recorded a Redemption</div>
+        <div class="insight-desc">13.7% of the 1,170-shop network versus 82.5% in Wk5. If the broadcast went to the full member base while the SKU is stocked in a minority of shops, the coupon was undeliverable for most recipients. <strong>Cross-check the coconut water distribution list against the broadcast list before the next round</strong> — this single check likely explains most of the funnel loss.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-up">+12.9%</div>
+      <div class="insight-icon ic-down">2.5%</div>
       <div>
-        <div class="insight-title">Coupon Bills Out-Spend Normal Bills by 12.9%</div>
-        <div class="insight-desc">Across 169,910 network bills in 3–5 Aug, coupon bills averaged ฿87.5 ex.vat vs ฿77.5 for non-coupon bills. Penetration was 4.62% of bills but 5.18% of sales. The uplift widened daily (+10.7% → +16.1% → +16.3%), showing later redeemers are the higher-value cohort.</div>
+        <div class="insight-title">CTR Fell to a Campaign Low of 2.5% — Reach Was Not the Problem</div>
+        <div class="insight-desc">Sent hit a record 293,743 and Open Rate held at 38.9%, the third-highest of six rounds. But clicks halved to 7,261 and CTOR fell to 6.4% (Wk1: 17.7%). A ฿10 saving on one named drink is a far weaker click proposition than “2nd cup ฿20”. <strong>The absolute saving in the headline is the variable that has moved CTR across all six rounds</strong> — ฿38 → ฿31.6 → ฿10 maps directly onto 6.0% → 5.5% → 2.5%.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-up">Cocoa</div>
+      <div class="insight-icon ic-up">+9.4%</div>
       <div>
-        <div class="insight-title">Cocoa Share Hits an All-Time High of 15.5%</div>
-        <div class="insight-desc">Cocoa rose from 10.3% (Wk4) to 15.5% — +5.2pp, its best result in five rounds (1,193 uses, ฿106,223 ex.vat). Coffee also set a new high at 62.9%. Tea is the only loser, down to 21.6%. Percentage-off shifts demand toward premium-priced drinks, exactly as intended for mix improvement.</div>
+        <div class="insight-title">The Ticket Premium Survives Even a Small Offer</div>
+        <div class="insight-desc">Coupon bills averaged ฿83.8 ex.vat versus ฿76.7 for non-coupon bills across 173,044 network bills — a <strong>+9.4% premium</strong>, and it widened on Day 2 (+16.4%). Coupon-holders remain the higher-value cohort regardless of offer size. This supports continuing to broadcast <em>something</em> every round; the question is what, not whether.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-warn">0.03%</div>
+      <div class="insight-icon ic-warn">฿8.31</div>
       <div>
-        <div class="insight-title">Multi-Use Collapsed to Zero — One Coupon per Member</div>
-        <div class="insight-desc">7,848 unique members for 7,850 redemptions (multi-use 0.03%, vs 4.4% in Wk4 and 26.8% in Wk3). The Phase 2 issuance appears to be strictly one-per-member. This caps upside: repeat visits within the campaign window are structurally impossible. <strong>Recommend testing a 2-coupon allocation</strong> in the next round.</div>
+        <div class="insight-title">Best Discount Efficiency of the Campaign — and It Does Not Matter</div>
+        <div class="insight-desc">฿8.31 of bill sales per ฿1 discounted (Wk5 ฿2.76; Wk1–4 ฿2.11) with a discount rate of only 12.0%. But total contribution was <strong>฿17,552 versus ฿437,882 in Wk5</strong> — a 96.0% fall. Efficiency ratios on a 239-use base should not be presented to Management as a positive without the absolute figure beside them.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-flat">D1</div>
+      <div class="insight-icon ic-flat">CAL</div>
       <div>
-        <div class="insight-title">Day 1 Concentration Now 54.5% — Highest of the Campaign</div>
-        <div class="insight-desc">3 Aug delivered 4,275 of 7,850 uses (54.5%), against 53.1% in Wk4 and 38.2% in Wk3. Day 3 fell to just 17.3%. The 3-day validity window is effectively a 1.5-day window in practice — worth testing a shorter, sharper window or a staggered second broadcast on Day 2.</div>
+        <div class="insight-title">Broadcast Calendar Returned to the Documented Window</div>
+        <div class="insight-desc">Wk6 ran 17–19 Aug — <strong>Week 3 of the month</strong>, back inside the “Week 2 &amp; 3” rule in Promo03-Personalize.md after Wk5 ran in Week 1. No overlap with Promo-04 (month-end, 2nd cup ฿20), so no double-counting risk for August. Master CLAUDE.md section 3.3 check: <span class="badge b-ok">Clear</span></div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-down">965</div>
+      <div class="insight-icon ic-warn">฿30</div>
       <div>
-        <div class="insight-title">Shop Participation Slipped to 82.5% (−32 Shops)</div>
-        <div class="insight-desc">965 of 1,170 shops recorded a redemption, down from the Wk4 record of 997. 205 shops had zero uses. With a new mechanic in market, verify that non-participating shops have the correct POS promotion setup before assuming it is demand-driven.</div>
+        <div class="insight-title">Two Discount Values Under One Promotion Code</div>
+        <div class="insight-desc">230 redemptions carried a ฿10 discount and <strong>9 carried ฿30</strong>, all under promotion code CH000009 with the same name. Either a second offer tier exists that is not documented, or the POS applied the wrong value 9 times. Small in value (฿270) but it undermines confidence in automated reporting — resolve before the September pack.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-warn">CAL</div>
+      <div class="insight-icon ic-warn">POS</div>
       <div>
-        <div class="insight-title">Broadcast Calendar Moved to Week 1 of the Month</div>
-        <div class="insight-desc">Promo03-Personalize.md specifies Week 2 &amp; Week 3. Wk5 ran 3–5 Aug (Week 1). No clash with Promo-04 (month-end), so no double-counting risk — but the project documentation should be updated, and the calendar rule reconfirmed for September.</div>
+        <div class="insight-title">The Wk5 POS Label Defect Recurred Unchanged</div>
+        <div class="insight-desc">Every Wk6 record is labelled “Matcha Cloud รับส่วนลด 10 บาท” while the redeemed product is coconut water. The same mislabel was raised on 19 Aug for 7,847 Wk5 transactions and has not been corrected. <strong>Two consecutive rounds of wrongly-labelled POS data</strong> — this now blocks any move to automated dashboard refresh.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-up">40.7%</div>
+      <div class="insight-icon ic-flat">☀</div>
       <div>
-        <div class="insight-title">Open Rate Set a New Campaign Record at 40.7%</div>
-        <div class="insight-desc">118,104 opens from 290,442 messages — both the highest of the five rounds. Open Rate has climbed every round since Wk2: 34.6% → 37.8% → 39.3% → 40.7%. The LINE OA base is becoming more engaged, and reach is <strong>not</strong> the constraint on this campaign.</div>
+        <div class="insight-title">The Redemption Clock Shifted Away from the Morning Peak</div>
+        <div class="insight-desc">06:00–09:00 carried 46.4% of Wk6 versus 65.0% of Wk5, with midday (11:00–13:00) rising to 27.9% from 19.6%. Peak hour was 08:00 (47 uses). A cold fruit drink sells on a different clock than a morning coffee — if this SKU is repeated, stock and staffing guidance must move with it.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-down">13.5%</div>
+      <div class="insight-icon ic-flat">COCO</div>
       <div>
-        <div class="insight-title">CTOR Fell to a Campaign Low of 13.5% — the Creative Is the Weak Link</div>
-        <div class="insight-desc">Clicks fell to 15,952 (−7.2%) despite record opens, dropping CTOR from 15.2% to 13.5% (Wk1 was 17.7%). More members read the message and fewer acted on it. The “50% off” headline appears to convert worse than the concrete “฿20” price at the click decision. <strong>Creative and headline A/B test is the priority.</strong></div>
+        <div class="insight-title">COCO Share Reached Its Highest Level of the Campaign</div>
+        <div class="insight-desc">COCO took 26.8% of Wk6 redemptions versus 22.7% in Wk5 and ~23% across the campaign, while FZ fell to 67.4% from 69.7%. Company-operated sites are the most consistently stocked and set-up — a mix shift toward COCO on a niche SKU is further evidence that <strong>availability, not appeal, shaped this round</strong>.</div>
       </div>
     </div>
     <div class="insight-box">
-      <div class="insight-icon ic-warn">67%</div>
+      <div class="insight-icon ic-warn">2</div>
       <div>
-        <div class="insight-title">Two-Thirds of the Volume Loss Happened After the Coupon Was Claimed</div>
-        <div class="insight-desc">Decomposing the −2,498 gap: reach +97, CTR −843 (32.5%), and <strong>Click→Redeem −1,752 (67.5%)</strong>. Members claimed the coupon at a near-normal rate but a much larger share never visited a store. The offer is attractive enough to save, not urgent enough to travel for — a message and mechanic problem, not a targeting problem.</div>
-      </div>
-    </div>
-    <div class="insight-box">
-      <div class="insight-icon ic-up">฿15.6</div>
-      <div>
-        <div class="insight-title">Discount Cost per Click Fell 32% — Media Efficiency Improved</div>
-        <div class="insight-desc">Each click cost ฿22.9 in discount under the ฿20 mechanic; under 50% off it costs ฿15.6 (−32.0%). Revenue per click also fell, from ฿48.4 to ฿43.1 (−11.0%), but far less than cost — so the <strong>net contribution per click improved</strong>. The 50% mechanic is the more efficient use of the same LINE OA audience.</div>
-      </div>
-    </div>
-    <div class="insight-box">
-      <div class="insight-icon ic-flat">MIX</div>
-      <div>
-        <div class="insight-title">Channel Mix Unmoved by the Mechanic Change</div>
-        <div class="insight-desc">FZ 69.7% / COCO 22.7% / CODO 7.6% in Wk5 versus 67.9% / 24.4% / 7.7% in Wk4. The offer change did not redistribute redemptions across store formats — the format mix is driven by network footprint, not offer design.</div>
+        <div class="insight-title">The Voucher-Without-Sale Defect Repeated</div>
+        <div class="insight-desc">2 vouchers marked “Used with Transaction” have no POS record whatsoever (Tran Ids 29195, 109200) — the identical defect as 3 vouchers in Wk5. At 0.8% of Wk6 it is immaterial financially, but it is <strong>a reproducible POS-to-coupon sync failure across two rounds</strong> and should be closed with IT rather than excluded again.</div>
       </div>
     </div>
   </div>
@@ -777,24 +563,25 @@
   <!-- RECOMMENDATIONS -->
   <div class="section-label">Recommended Actions</div>
   <div class="card">
-    <table>
+    <div class="tbl-scroll"><table>
       <thead><tr><th>#</th><th>Action</th><th>Owner</th><th>Rationale</th><th>Priority</th></tr></thead>
       <tbody>
-        <tr><td>1</td><td style="text-align:left">Re-test the creative headline: show the resulting price (“แก้วที่ 2 เพียง ฿XX”) alongside “50%”</td><td style="text-align:left">Marketing</td><td style="text-align:left">CTOR fell to a campaign low 13.5% despite record opens — the headline, not the reach, is losing clicks</td><td><span class="badge b-warn">Critical</span></td></tr>
-        <tr><td>2</td><td style="text-align:left">A/B test ฿20 fixed vs 50% off on matched segments in the next round</td><td style="text-align:left">Marketing</td><td style="text-align:left">Wk5 changed mechanic <em>and</em> calendar week at once — the two effects are confounded</td><td><span class="badge b-warn">Critical</span></td></tr>
-        <tr><td>3</td><td style="text-align:left">Add a Day-2 reminder push to unredeemed claimers</td><td style="text-align:left">CRM</td><td style="text-align:left">8,102 members claimed but never redeemed (50.8% of clicks) — the largest single pool of recoverable volume</td><td><span class="badge b-warn">High</span></td></tr>
-        <tr><td>4</td><td style="text-align:left">Confirm the Phase 2 segmentation design and coupon allocation per member</td><td style="text-align:left">CRM</td><td style="text-align:left">Multi-use fell to 0.03% — one coupon per member caps volume upside</td><td><span class="badge b-warn">High</span></td></tr>
-        <tr><td>5</td><td style="text-align:left">Resolve the POS Shop Type vs Shop Name conflict (726 records)</td><td style="text-align:left">IT / Data</td><td style="text-align:left">Store-format reporting for Management depends on a single agreed definition</td><td><span class="badge b-ok">Medium</span></td></tr>
-        <tr><td>6</td><td style="text-align:left">Correct the POS promotion label (“Matcha Cloud รับส่วนลด 10 บาท”)</td><td style="text-align:left">IT / POS</td><td style="text-align:left">Wrong label on 7,847 transactions will corrupt future automated reporting</td><td><span class="badge b-ok">Medium</span></td></tr>
-        <tr><td>7</td><td style="text-align:left">Audit the 205 non-participating shops for POS promotion setup</td><td style="text-align:left">Operations</td><td style="text-align:left">Participation fell 32 shops in the first round of a new mechanic</td><td><span class="badge b-ok">Medium</span></td></tr>
-        <tr><td>8</td><td style="text-align:left">Update Promo03-Personalize.md — mechanic version + broadcast calendar</td><td style="text-align:left">CS Director</td><td style="text-align:left">Documentation still states “2nd cup 20 THB, Week 2 &amp; 3 only”</td><td><span class="badge b-ok">Medium</span></td></tr>
+        <tr><td>1</td><td style="text-align:left">Confirm the Wk6 broadcast scope: audience segment, SKU eligibility and shop eligibility list</td><td style="text-align:left">Marketing / CRM</td><td style="text-align:left">239 uses from 293,743 messages is either a deliberately narrow offer or a setup failure — every other conclusion depends on this answer</td><td><span class="badge b-crit">Critical</span></td></tr>
+        <tr><td>2</td><td style="text-align:left">Audit coconut water availability and POS button setup at the 978 trading shops with zero redemptions</td><td style="text-align:left">Operations</td><td style="text-align:left">7,022 members claimed and could not or did not redeem; only 160 of 1,138 trading shops recorded a use</td><td><span class="badge b-crit">Critical</span></td></tr>
+        <tr><td>3</td><td style="text-align:left">Escalate the POS promotion-label defect — second consecutive round mislabelled “Matcha Cloud”</td><td style="text-align:left">IT / POS</td><td style="text-align:left">Raised 19 Aug, still open; blocks automated reporting and corrupts the promotion master data</td><td><span class="badge b-crit">Critical</span></td></tr>
+        <tr><td>4</td><td style="text-align:left">Explain the 9 redemptions carrying a ฿30 discount under the same promotion code</td><td style="text-align:left">Marketing / IT</td><td style="text-align:left">Two discount values under one code — undocumented tier or POS misapplication</td><td><span class="badge b-warn">High</span></td></tr>
+        <tr><td>5</td><td style="text-align:left">Return September's round to a 2nd-cup mechanic and A/B test ฿20 fixed vs −50% on matched segments</td><td style="text-align:left">Marketing</td><td style="text-align:left">The Wk5 A/B test recommended on 19 Aug was not run; Wk6 changed offer class instead, leaving the ฿20-vs-50% question still unanswered after two months</td><td><span class="badge b-warn">High</span></td></tr>
+        <tr><td>6</td><td style="text-align:left">Add a Day-2 reminder push to unredeemed claimers as a standing campaign element</td><td style="text-align:left">CRM</td><td style="text-align:left">Unredeemed claimers: 8,102 in Wk5, 7,022 in Wk6 — the largest recoverable pool for two rounds running, still untried</td><td><span class="badge b-warn">High</span></td></tr>
+        <tr><td>7</td><td style="text-align:left">Close the voucher-without-POS-record defect with IT (3 in Wk5, 2 in Wk6)</td><td style="text-align:left">IT / Data</td><td style="text-align:left">Reproducible sync failure; currently handled by exclusion, which is not a fix</td><td><span class="badge b-ok">Medium</span></td></tr>
+        <tr><td>8</td><td style="text-align:left">Agree one store-format definition — POS Shop Type vs Shop Name rule</td><td style="text-align:left">IT / Data</td><td style="text-align:left">18 of 239 Wk6 records conflict (726 in Wk5); open since July</td><td><span class="badge b-ok">Medium</span></td></tr>
+        <tr><td>9</td><td style="text-align:left">Update Promo03-Personalize.md and Master CLAUDE.md with the Wk6 mechanic version</td><td style="text-align:left">CS Director</td><td style="text-align:left">Documentation covers ฿20 and −50% only; a third offer class now exists in the data</td><td><span class="badge b-ok">Medium</span></td></tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <hr>
   <div class="footer">
-    <strong>Inthanin</strong> — Personalize Promotion · Week-over-Week Comparison Dashboard v5 &nbsp;·&nbsp; Wk1: 15–17 Jun · Wk2: 22–24 Jun · Wk3: 13–15 Jul · Wk4: 20–22 Jul · Wk5: 3–5 Aug 2026 &nbsp;·&nbsp; All sales figures Ex.VAT (÷1.07) &nbsp;·&nbsp; Report date: 19 August 2026
+    <strong>Inthanin</strong> — Personalize Promotion · Week-over-Week Comparison Dashboard v8 &nbsp;·&nbsp; Wk1: 15–17 Jun · Wk2: 22–24 Jun · Wk3: 13–15 Jul · Wk4: 20–22 Jul · Wk5: 3–5 Aug · Wk6: 17–19 Aug 2026 &nbsp;·&nbsp; All sales figures Ex.VAT (÷1.07) &nbsp;·&nbsp; Report date: 16 September 2026 (v8 recomputed from raw Excel)
   </div>
 </div>
 
@@ -805,151 +592,91 @@ Chart.defaults.font.size = 13;
 
 const C = {
   w1a:'rgba(62,182,85,0.75)', w2a:'rgba(255,241,0,0.75)', w3a:'rgba(255,85,85,0.80)',
-  w4a:'rgba(107,70,193,0.75)', w5a:'rgba(0,178,169,0.80)', w5:'#00B2A9', w5d:'#00776F',
+  w4a:'rgba(107,70,193,0.75)', w5a:'rgba(0,178,169,0.80)', w6a:'rgba(234,118,0,0.90)',
+  w6:'#EA7600', w6d:'#A85400',
   font:"'Sarabun','TH Sarabun New',sans-serif"
 };
 
-/* 1. Discount efficiency */
-new Chart(document.getElementById('efficiencyChart'), {
+/* 1. Wk6 products */
+new Chart(document.getElementById('wk6ProductChart'), {
   type:'bar',
-  data:{ labels:['Wk1','Wk2','Wk3','Wk4','Wk5'],
-    datasets:[{ label:'Sales per ฿1 Discount (ex.vat)', data:[2.11,2.10,2.11,2.11,2.77],
-      backgroundColor:['rgba(62,182,85,0.75)','rgba(255,241,0,0.75)','rgba(255,85,85,0.80)','rgba(107,70,193,0.75)','#00B2A9'],
-      borderRadius:5 }] },
-  options:{ responsive:true, maintainAspectRatio:false,
+  data:{ labels:['Coconut Water 16oz','Coconut Water (R)','Cocoa Iced','Americano Iced','Green Tea Latte'],
+    datasets:[{ label:'Redemptions', data:[146,84,4,4,1],
+      backgroundColor:['#EA7600','#F5A24D','#6B4723','#4F3C3E','#72992B'], borderRadius:5 }] },
+  options:{ responsive:true, maintainAspectRatio:false, indexAxis:'y',
     plugins:{ legend:{display:false},
-      datalabels:{ anchor:'end', align:'end', offset:3, clip:false, font:{family:C.font,size:13,weight:'800'}, color:'#333', formatter:v=>'฿'+v.toFixed(2) } },
-    layout:{ padding:{top:24,right:12,left:8} },
-    scales:{ y:{ beginAtZero:true, max:3.2, ticks:{callback:v=>'฿'+v.toFixed(1)}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
-             x:{ grid:{display:false} } } }
+      datalabels:{ anchor:'end', align:'end', offset:4, clip:false, font:{size:13,weight:'800'}, color:'#333',
+        formatter:(v,ctx)=> v+'  ('+(v/239*100).toFixed(1)+'%)' } },
+    layout:{ padding:{right:90,left:4} },
+    scales:{ x:{ beginAtZero:true, max:175, grid:{color:'#f0f0f0'} },
+             y:{ afterFit:s=>{s.width=150;}, ticks:{font:{size:12}, padding:6}, grid:{display:false} } } }
 });
 
-/* 2. Daily */
+/* 2. Daily compare — log */
 new Chart(document.getElementById('dailyCompareChart'), {
   type:'bar',
   data:{ labels:['Day 1','Day 2','Day 3'],
     datasets:[
-      { label:'Wk1 (15–17 Jun)', data:[1384,1874,1295], backgroundColor:C.w1a, borderRadius:4 },
-      { label:'Wk2 (22–24 Jun)', data:[2090,1908,1286], backgroundColor:C.w2a, borderRadius:4 },
-      { label:'Wk3 (13–15 Jul)', data:[4533,3616,3703], backgroundColor:C.w3a, borderRadius:4 },
-      { label:'Wk4 (20–22 Jul)', data:[5495,3013,1840], backgroundColor:C.w4a, borderRadius:4 },
-      { label:'Wk5 (3–5 Aug) 50%', data:[4275,2215,1360], backgroundColor:C.w5a, borderRadius:4 }
+      { label:'Wk1 ฿20', data:[1384,1874,1295], backgroundColor:C.w1a, borderRadius:4 },
+      { label:'Wk2 ฿20', data:[2090,1908,1286], backgroundColor:C.w2a, borderRadius:4 },
+      { label:'Wk3 ฿20', data:[4533,3616,3703], backgroundColor:C.w3a, borderRadius:4 },
+      { label:'Wk4 ฿20', data:[5495,3013,1840], backgroundColor:C.w4a, borderRadius:4 },
+      { label:'Wk5 −50%', data:[4275,2215,1360], backgroundColor:C.w5a, borderRadius:4 },
+      { label:'Wk6 ฿10 / 1 SKU', data:[107,78,54], backgroundColor:C.w6a, borderRadius:4 }
     ] },
   options:{ responsive:true, maintainAspectRatio:false,
     plugins:{ legend:{labels:{font:{size:11}}},
       datalabels:{ anchor:'end', align:'end', offset:2, clip:false, font:{size:9,weight:'700'}, color:'#444',
         formatter:v=> v>=1000 ? (v/1000).toFixed(1)+'K' : v } },
     layout:{ padding:{top:20,right:14,left:8} },
-    scales:{ y:{ beginAtZero:true, max:6500, ticks:{callback:v=>v.toLocaleString()}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
+    scales:{ y:{ type:'logarithmic', min:30, max:9000, ticks:{callback:v=>[50,100,500,1000,5000].includes(v)? (v>=1000?(v/1000)+'K':v) : ''}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
              x:{ grid:{display:false} } } }
 });
 
-/* 3. Hourly */
-new Chart(document.getElementById('hourlyCompareChart'), {
+/* 3. Efficiency */
+new Chart(document.getElementById('efficiencyChart'), {
   type:'bar',
-  data:{ labels:['06','07','08','09','10','11','12','13','14','15','16','17','18+'],
-    datasets:[
-      { label:'Wk1', data:[130,495,653,848,636,422,494,312,218,125,83,51,55], backgroundColor:'rgba(62,182,85,0.6)', borderRadius:3 },
-      { label:'Wk2', data:[175,952,1291,696,477,382,474,303,194,123,67,58,29], backgroundColor:'rgba(255,241,0,0.65)', borderRadius:3 },
-      { label:'Wk3', data:[1388,2359,2238,1462,917,837,1014,635,400,238,141,88,107], backgroundColor:'rgba(255,85,85,0.7)', borderRadius:3 },
-      { label:'Wk4', data:[1291,2142,2070,1245,779,658,830,456,306,246,149,72,103], backgroundColor:'rgba(107,70,193,0.65)', borderRadius:3 },
-      { label:'Wk5 (50%)', data:[1176,1522,1454,953,539,521,664,400,244,159,106,50,62], backgroundColor:'rgba(0,178,169,0.85)', borderRadius:3 }
-    ] },
+  data:{ labels:['Wk1','Wk2','Wk3','Wk4','Wk5','Wk6'],
+    datasets:[{ label:'Sales per ฿1 Discount (ex.vat)', data:[2.11,2.10,2.11,2.11,2.76,8.31],
+      backgroundColor:['rgba(62,182,85,0.75)','rgba(255,241,0,0.75)','rgba(255,85,85,0.80)','rgba(107,70,193,0.75)','#00B2A9','#EA7600'],
+      borderRadius:5 }] },
   options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{labels:{font:{size:11}}}, datalabels:{display:false} },
-    layout:{ padding:{top:10,right:14,left:8} },
-    scales:{ y:{ beginAtZero:true, max:2600, ticks:{callback:v=>v.toLocaleString()}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
-             x:{ ticks:{maxRotation:0}, grid:{display:false} } } }
-});
-
-/* 4. Category */
-new Chart(document.getElementById('categoryCompareChart'), {
-  type:'bar',
-  data:{ labels:['Coffee','Tea','Cocoa','Other'],
-    datasets:[
-      { label:'Wk1', data:[206385,92643,42322,20182], backgroundColor:C.w1a, borderRadius:4 },
-      { label:'Wk2', data:[245918,101418,48488,22437], backgroundColor:C.w2a, borderRadius:4 },
-      { label:'Wk3', data:[567163,224388,101182,25869], backgroundColor:C.w3a, borderRadius:4 },
-      { label:'Wk4', data:[498517,197086,84612,43211], backgroundColor:C.w4a, borderRadius:4 },
-      { label:'Wk5 (50%)', data:[432203,148527,106223,0], backgroundColor:C.w5a, borderRadius:4 }
-    ] },
-  options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{labels:{font:{size:11}}},
-      datalabels:{ anchor:'end', align:'end', offset:2, clip:false, font:{size:9,weight:'700'}, color:'#444',
-        formatter:v=> v>0 ? Math.round(v/1000)+'K' : '' } },
-    layout:{ padding:{top:24,right:14,left:8} },
-    scales:{ y:{ beginAtZero:true, max:660000, ticks:{callback:v=>'฿'+(v/1000).toFixed(0)+'K'}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=65;} },
+    plugins:{ legend:{display:false},
+      datalabels:{ anchor:'end', align:'end', offset:3, clip:false, font:{family:C.font,size:13,weight:'800'}, color:'#333', formatter:v=>'฿'+v.toFixed(2) } },
+    layout:{ padding:{top:24,right:12,left:8} },
+    scales:{ y:{ beginAtZero:true, max:9.5, ticks:{callback:v=>'฿'+v.toFixed(1)}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
              x:{ grid:{display:false} } } }
 });
 
-/* 5. Product */
-new Chart(document.getElementById('productCompareChart'), {
-  type:'bar',
-  data:{ labels:['Americano','Cocoa','Espresso','Thai Tea','Green Tea'],
-    datasets:[
-      { label:'Wk1', data:[2149,726,601,588,486], backgroundColor:C.w1a, borderRadius:4 },
-      { label:'Wk2', data:[2551,835,719,666,511], backgroundColor:C.w2a, borderRadius:4 },
-      { label:'Wk3', data:[9889,2752,3541,1859,1874], backgroundColor:C.w3a, borderRadius:4 },
-      { label:'Wk4', data:[5397,1507,1335,1039,921], backgroundColor:C.w4a, borderRadius:4 },
-      { label:'Wk5 (50%)', data:[4012,1193,962,953,730], backgroundColor:C.w5a, borderRadius:4 }
-    ] },
-  options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{labels:{font:{size:11}}},
-      datalabels:{ anchor:'end', align:'end', offset:2, clip:false, font:{size:10,weight:'700'}, color:'#444',
-        formatter:v=> v>=1000 ? (v/1000).toFixed(1)+'K' : v } },
-    layout:{ padding:{top:24,right:14,left:8} },
-    scales:{ y:{ beginAtZero:true, max:11500, ticks:{callback:v=> v>=1000 ? (v/1000).toFixed(0)+'K' : v}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
-             x:{ ticks:{maxRotation:0}, grid:{display:false} } } }
-});
-
-/* 6. Shop Type */
-new Chart(document.getElementById('shopTypeCompareChart'), {
-  type:'bar',
-  data:{ labels:['FZ','COCO','CODO'],
-    datasets:[
-      { label:'Wk1', data:[3111,1115,327], backgroundColor:C.w1a, borderRadius:4 },
-      { label:'Wk2', data:[3772,1056,456], backgroundColor:C.w2a, borderRadius:4 },
-      { label:'Wk3', data:[8220,2706,926], backgroundColor:C.w3a, borderRadius:4 },
-      { label:'Wk4', data:[7026,2522,800], backgroundColor:C.w4a, borderRadius:4 },
-      { label:'Wk5 (50%)', data:[5470,1786,594], backgroundColor:C.w5a, borderRadius:4 }
-    ] },
-  options:{ responsive:true, maintainAspectRatio:false,
-    plugins:{ legend:{labels:{font:{size:11}}},
-      datalabels:{ anchor:'end', align:'end', offset:2, clip:false, font:{size:10,weight:'700'}, color:'#444',
-        formatter:v=> v>=1000 ? (v/1000).toFixed(1)+'K' : v } },
-    layout:{ padding:{top:24,right:14,left:8} },
-    scales:{ y:{ beginAtZero:true, max:9500, ticks:{callback:v=> v>=1000 ? (v/1000).toFixed(0)+'K' : v}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
-             x:{ grid:{display:false} } } }
-});
-
-/* 7. LINE OA funnel — 5 weeks */
+/* 4. LINE OA funnel */
 new Chart(document.getElementById('lineOAChart'), {
   type:'bar',
   data:{ labels:['Sent','Opens','Clicks','Redeemed'],
     datasets:[
       { label:'Wk1', data:[265273,93465,16515,4553], backgroundColor:C.w1a, borderRadius:4 },
       { label:'Wk2', data:[274513,95071,15325,5284], backgroundColor:C.w2a, borderRadius:4 },
-      { label:'Wk3', data:[285508,107786,16860,11865], backgroundColor:C.w3a, borderRadius:4 },
+      { label:'Wk3', data:[285508,107786,16860,11852], backgroundColor:C.w3a, borderRadius:4 },
       { label:'Wk4', data:[287733,113086,17193,10348], backgroundColor:C.w4a, borderRadius:4 },
-      { label:'Wk5 (50%)', data:[290442,118104,15952,7850], backgroundColor:C.w5a, borderRadius:4 }
+      { label:'Wk5 −50%', data:[290442,118104,15952,7850], backgroundColor:C.w5a, borderRadius:4 },
+      { label:'Wk6 ฿10', data:[293743,114125,7261,239], backgroundColor:C.w6a, borderRadius:4 }
     ] },
   options:{ responsive:true, maintainAspectRatio:false,
     plugins:{ legend:{labels:{font:{size:11}}},
       datalabels:{ anchor:'end', align:'end', offset:2, clip:false, font:{size:9,weight:'700'}, color:'#444',
         formatter:v=> v>=1000 ? Math.round(v/1000)+'K' : v } },
     layout:{ padding:{top:24,right:14,left:8} },
-    scales:{ y:{ type:'logarithmic', ticks:{callback:v=> v>=1000 ? Math.round(v/1000)+'K' : v}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
+    scales:{ y:{ type:'logarithmic', min:100, ticks:{callback:v=> [100,1000,10000,100000].includes(v) ? (v>=1000?Math.round(v/1000)+'K':v) : ''}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
              x:{ grid:{display:false} } } }
 });
 
-/* 8. Waterfall — driver attribution */
+/* 5. Waterfall */
 new Chart(document.getElementById('waterfallChart'), {
   type:'bar',
-  data:{ labels:['Wk4 Actual','Reach (Sent)','Click Rate','Click → Redeem','Wk5 Actual'],
+  data:{ labels:['Wk5 Actual','Reach (Sent)','Click Rate','Click → Redeem','Wk6 Actual'],
     datasets:[
-      { label:'base', data:[0,10348,9602,7850,0], backgroundColor:'rgba(0,0,0,0)', stack:'s', datalabels:{display:false} },
-      { label:'Redemptions', data:[10348,97,843,1752,7850], stack:'s',
-        backgroundColor:['rgba(107,70,193,0.75)','rgba(30,107,54,0.8)','rgba(237,28,36,0.7)','rgba(237,28,36,0.9)','rgba(0,178,169,0.85)'],
+      { label:'base', data:[0,7850,3572,239,0], backgroundColor:'rgba(0,0,0,0)', stack:'s', datalabels:{display:false} },
+      { label:'Redemptions', data:[7850,89,4367,3333,239], stack:'s',
+        backgroundColor:['rgba(0,178,169,0.85)','rgba(30,107,54,0.8)','rgba(237,28,36,0.7)','rgba(237,28,36,0.9)','rgba(234,118,0,0.9)'],
         borderRadius:4,
         datalabels:{ anchor:'end', align:'end', offset:3, clip:false, font:{size:12,weight:'800'},
           color:(ctx)=> ctx.dataIndex===1 ? '#1e6b36' : (ctx.dataIndex===2||ctx.dataIndex===3) ? '#c0141b' : '#333',
@@ -958,24 +685,47 @@ new Chart(document.getElementById('waterfallChart'), {
   options:{ responsive:true, maintainAspectRatio:false,
     plugins:{ legend:{display:false} },
     layout:{ padding:{top:26,right:12,left:8} },
-    scales:{ y:{ beginAtZero:true, max:12000, stacked:true, ticks:{callback:v=>v.toLocaleString()}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=62;} },
+    scales:{ y:{ beginAtZero:true, max:9200, stacked:true, ticks:{callback:v=>v.toLocaleString()}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=62;} },
              x:{ stacked:true, ticks:{font:{size:11}}, grid:{display:false} } } }
 });
 
-/* 9. Ticket coupon vs non-coupon */
-new Chart(document.getElementById('ticketChart'), {
-  type:'bar',
-  data:{ labels:['3 Aug','4 Aug','5 Aug','Total'],
+/* 6. Hourly share */
+new Chart(document.getElementById('hourlyShareChart'), {
+  type:'line',
+  data:{ labels:['06','07','08','09','10','11','12','13','14','15','16','17','18+'],
     datasets:[
-      { label:'Coupon Bill (฿ ex.vat)', data:[85.1,90.0,91.1,87.5], backgroundColor:'rgba(0,178,169,0.85)', borderRadius:4 },
-      { label:'Non-Coupon Bill (฿ ex.vat)', data:[76.9,77.5,78.3,77.5], backgroundColor:'rgba(136,139,141,0.6)', borderRadius:4 }
+      { label:'Wk5 −50% (% of round)', data:[14.98,19.39,18.52,12.14,6.87,6.64,8.46,5.10,3.11,2.03,1.35,0.64,0.79],
+        borderColor:'#00B2A9', backgroundColor:'rgba(0,178,169,0.12)', fill:true, tension:0.35, borderWidth:2.5, pointRadius:3 },
+      { label:'Wk6 ฿10 / 1 SKU (% of round)', data:[3.35,8.37,19.67,15.06,9.21,8.37,12.55,7.11,5.02,3.35,4.18,0.42,3.35],
+        borderColor:'#EA7600', backgroundColor:'rgba(234,118,0,0.14)', fill:true, tension:0.35, borderWidth:3, pointRadius:4 }
     ] },
   options:{ responsive:true, maintainAspectRatio:false,
     plugins:{ legend:{labels:{font:{size:11}}},
-      datalabels:{ anchor:'end', align:'end', offset:2, clip:false, font:{size:11,weight:'700'}, color:'#444', formatter:v=>'฿'+v.toFixed(1) } },
-    layout:{ padding:{top:24,right:14,left:8} },
-    scales:{ y:{ beginAtZero:true, max:105, ticks:{callback:v=>'฿'+v}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=58;} },
-             x:{ grid:{display:false} } } }
+      datalabels:{ display:ctx=> ctx.datasetIndex===1 && ctx.dataset.data[ctx.dataIndex]>=8,
+        anchor:'top', align:'top', offset:6, clip:false, font:{size:11,weight:'800'}, color:'#A85400',
+        formatter:v=>v.toFixed(1)+'%' } },
+    layout:{ padding:{top:26,right:14,left:8} },
+    scales:{ y:{ beginAtZero:true, max:24, ticks:{callback:v=>v+'%'}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=52;} },
+             x:{ ticks:{maxRotation:0}, grid:{display:false} } } }
+});
+
+/* 7. Shop type share */
+new Chart(document.getElementById('shopTypeShareChart'), {
+  type:'bar',
+  data:{ labels:['Wk1','Wk2','Wk3','Wk4','Wk5','Wk6'],
+    datasets:[
+      { label:'FZ', data:[68.3,71.4,69.4,67.9,69.7,67.4], backgroundColor:'rgba(237,28,36,0.80)', borderRadius:3 },
+      { label:'COCO', data:[24.5,20.0,22.8,24.4,22.7,26.8], backgroundColor:'rgba(245,90,96,0.75)', borderRadius:3 },
+      { label:'CODO', data:[7.2,8.6,7.8,7.7,7.6,5.9], backgroundColor:'rgba(253,232,233,1)', borderRadius:3 }
+    ] },
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{labels:{font:{size:11}}},
+      datalabels:{ anchor:'center', align:'center', font:{size:11,weight:'800'},
+        color:ctx=> ctx.datasetIndex===2 ? '#c0141b' : '#fff',
+        formatter:v=> v>=5 ? v.toFixed(1)+'%' : '' } },
+    layout:{ padding:{top:10,right:14,left:8} },
+    scales:{ y:{ stacked:true, beginAtZero:true, max:100, ticks:{callback:v=>v+'%'}, grid:{color:'#f0f0f0'}, afterFit:s=>{s.width=52;} },
+             x:{ stacked:true, grid:{display:false} } } }
 });
 </script>
 </body>
